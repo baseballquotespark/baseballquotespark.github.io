@@ -117,6 +117,33 @@ img { max-width: 100%; display: block; }
   display: grid; place-items: center;
 }
 
+.hero-right-col { width: 100%; max-width: 540px; margin: 0 auto; }
+.right-cta-group {
+  margin-top: 1.35rem;
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 0.8rem;
+  flex-wrap: wrap;
+}
+.btn-tally-feedback,
+.btn-tally-updates {
+  display: inline-flex; align-items: center; justify-content: center; gap: 0.55rem;
+  border-radius: 999px; padding: 0.82rem 1.35rem;
+  font-size: 0.9rem; font-weight: 700; color: #fff;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+.btn-tally-feedback {
+  background: var(--orange);
+  box-shadow: 0 6px 0 var(--orange-shadow);
+}
+.btn-tally-feedback:hover { transform: translateY(-2px); box-shadow: 0 8px 0 var(--orange-shadow); }
+.btn-tally-updates {
+  background: var(--teal);
+  box-shadow: 0 6px 0 #1f5450;
+}
+.btn-tally-updates:hover { transform: translateY(-2px); box-shadow: 0 8px 0 #1f5450; }
+
 /* Hero Layout */
 .hero-section { padding: 2.75rem 0 4.5rem; position: relative; }
 .hero-grid { display: grid; grid-template-columns: 1.04fr 0.96fr; gap: 3rem; align-items: center; }

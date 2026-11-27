@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#17324a" />
+  <title>Baseball QuoteSpark — Landing &amp; Email Updates</title>
+  <meta name="description" content="Sign up for Baseball QuoteSpark SwiftUI release updates, explore daily baseball sparks, and share your feedback." />
+  <meta property="og:title" content="Baseball QuoteSpark — Play the long game" />
+  <meta property="og:description" content="Timeless words from baseball's greatest minds, collected to keep your head in the game." />
+  <meta property="og:url" content="https://baseballquotespark.github.io/landing/" />
+  <meta property="og:image" content="https://baseballquotespark.github.io/images/BaseballSmashBack2.jpeg" />
+  <link rel="stylesheet" href="../assets/styles.css" />
+</head>
+<body data-root="../">
+  <header class="site-nav" id="top">
+    <div class="container nav-inner">
+      <a class="brand-link" href="../" aria-label="Baseball QuoteSpark overview">
+        <span class="brand-diamond">
+          <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="1"/></svg>
+        </span>
+        <span class="brand-title">Baseball QuoteSpark</span>
+      </a>
+      <nav class="nav-links" aria-label="Landing navigation">
+        <a href="../">Overview</a>
+        <a href="#email-updates" class="active">Email Updates</a>
+        <a href="#quote">Today’s Quote</a>
+        <a href="../privacy/">Privacy</a>
+        <a href="../support/">Support</a>
+      </nav>
+      <button class="nav-toggle" id="nav-toggle" aria-label="Toggle menu" aria-expanded="false">
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="18" y2="18"/></svg>
+      </button>
+      <div class="mobile-menu" id="mobile-menu">
+        <a href="../">Overview</a>
+        <a href="#email-updates">Email Updates</a>
+        <a href="#quote">Today’s Quote</a>
+        <a href="../privacy/">Privacy Policy</a>
+        <a href="../support/">Support</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="hero-section" style="padding-bottom:2rem;">
+      <div class="container hero-grid">
+        <div>
+          <div class="hero-pills">
+            <span class="eyebrow-pill">
+              <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"/></svg>
+              Your daily dose of drive
+            </span>
+            <span class="swiftui-badge"><span class="dot"></span> SwiftUI iOS App</span>
+          </div>
+
+          <h1 class="hero-headline">Play the<br /><span class="accent">long game.</span></h1>
+          <p class="hero-lead">
+            Timeless words from baseball’s greatest minds, collected to keep your head in the game — whatever your game is.
+          </p>
+
+          <div class="hero-actions">
+            <button type="button" class="btn-spark" id="btn-spark-shuffle">
+              Find your next spark <span aria-hidden="true">→</span>
+            </button>
+            <a href="#email-updates" class="btn-ghost">
+              <span class="play-ring">
+                <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+              </span>
+              Join release list
+            </a>
+          </div>
+
+          <div class="social-proof">
+            <div class="avatar-stack" aria-hidden="true">
+              <span style="background:#d95d39">BR</span>
+              <span style="background:#2f7772">CR</span>
+              <span style="background:#244b68">DJ</span>
+              <span style="background:#b67a43">MJ</span>
+            </div>
+            <span><strong style="color:#17324a" id="saved-sparks-count">2,400+</strong> sparks saved this week</span>
+          </div>
+        </div>
+
+        <div class="card-stage" id="quote">
+          <div class="ring-deco-left"></div>
+          <div class="ring-deco-right"></div>
+          <div class="keep-swinging-tag" id="hero-quote-badge">Keep swinging</div>
+          <div class="spark-card" style="height:490px;">
+            <span class="spark-ios-pill"> SwiftUI Preview</span>
+            <img id="hero-quote-bg" src="../images/BaseballSmashBack2.jpeg" alt="Baseball stadium illustration" class="spark-card-bg" />
+            <div class="spark-overlay">
+              <div class="spark-meta">
+                <span id="hero-quote-theme">Today’s Spark · Grit</span>
+                <span id="hero-quote-counter">1 / 12</span>
+              </div>
+              <p class="spark-quote" id="hero-quote-text">“It’s hard to beat a person who never gives up.”</p>
+              <div class="spark-author-row">
+                <p class="spark-author" id="hero-quote-author">— Babe Ruth · Hall of Fame Legend</p>
+              </div>
+              <div class="spark-controls">
+                <div class="ctrl-group">
+                  <button type="button" class="icon-btn" id="btn-prev-quote">← Prev</button>
+                  <button type="button" class="icon-btn" id="btn-next-quote">Next →</button>
+                </div>
+                <div class="ctrl-group">
+                  <button type="button" class="icon-btn" id="btn-fav-quote">★ <span class="fav-label">Save</span></button>
+                  <button type="button" class="icon-btn" id="btn-copy-quote">Copy</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Prominent Middle Space & Button to Sign Up for Email Updates -->
+    <section class="section-cream" id="email-updates" style="padding-top:1.5rem;padding-bottom:3.5rem;">
+      <div class="container">
+        <div class="signup-band">
+          <span class="eyebrow-pill">Clubhouse Dispatch · Email Updates</span>
+          <h2>Stay in the loop on new QuoteSpark drops.</h2>
+          <p>Get notified when new Hall of Fame quote collections, scenic ballpark packs, and SwiftUI iOS updates step up to the plate. Zero spam — just pure baseball drive.</p>
+
+          <button type="button" class="btn-spark" id="btn-open-email-signup">
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+            Sign Up for Email Updates
+          </button>
+
+          <div class="signup-form-wrap" id="email-signup-wrap">
+            <form id="email-signup-form" novalidate>
+              <div class="signup-row">
+                <input type="email" id="email-signup-input" class="input-field" placeholder="you@ballpark.com" aria-label="Email address for updates" required />
+                <button type="submit" class="btn-spark">Join Updates →</button>
+              </div>
+            </form>
+          </div>
+          <div id="email-signup-status" class="status-msg" role="status" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Support / Assistance Banner -->
+    <section class="section-sage">
+      <div class="container">
+        <div class="cta-banner">
+          <div>
+            <h2>Have questions about Baseball QuoteSpark or need assistance with the options?</h2>
+            <p>Our team is ready to help you keep your inspiration in play.</p>
+          </div>
+          <a class="btn-spark" href="mailto:baseballsmash1@gmail.com">
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+            Contact Us For Assistance
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <span class="font-display" style="font-weight:700;color:#17324a;">Baseball QuoteSpark</span>
+        <span style="margin-left:0.65rem;">Made for the long game.</span>
+      </div>
+      <div class="footer-links">
+        <a href="../">Full Overview</a>
+        <a href="../privacy/">Privacy Policy</a>
+        <a href="../support/">Support</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Fixed Lower-Right Button to Give Feedback -->
+  <button type="button" class="feedback-fab" id="btn-feedback-fab" aria-haspopup="dialog" aria-controls="feedback-modal">
+    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+    Give Feedback
+  </button>
+
+  <!-- Interactive Feedback Modal -->
+  <div class="modal-backdrop" id="feedback-modal" role="dialog" aria-modal="true" aria-labelledby="feedback-modal-title" aria-hidden="true">
+    <div class="modal-panel">
+      <div class="modal-header">
+        <h3 id="feedback-modal-title" style="font-size:1.35rem;font-weight:800;">Share Your QuoteSpark Feedback</h3>
+        <button type="button" id="btn-close-feedback" aria-label="Close feedback dialog" style="background:transparent;border:none;font-size:1.4rem;font-weight:700;cursor:pointer;">×</button>
+      </div>
+      <p style="font-size:0.92rem;color:#5a7180;margin-bottom:0.65rem;">Have a favorite baseball legend, quote suggestion, or idea for the SwiftUI app?</p>
+
+      <form id="feedback-form" novalidate>
+        <label style="font-size:0.8rem;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;color:#406176;">How’s your experience?</label>
+        <div class="rating-row" role="group" aria-label="Rating out of 5">
+          <button type="button" class="rate-pill" data-rating="1">1 ★</button>
+          <button type="button" class="rate-pill" data-rating="2">2 ★</button>
+          <button type="button" class="rate-pill" data-rating="3">3 ★</button>
+          <button type="button" class="rate-pill" data-rating="4">4 ★</button>
+          <button type="button" class="rate-pill active" data-rating="5">5 ★</button>
+        </div>
+
+        <div style="margin-bottom:0.75rem;">
+          <textarea id="feedback-message" class="textarea-field" placeholder="Tell us which quotes, categories, or features you'd love to see..." aria-label="Feedback message" required></textarea>
+        </div>
+        <div style="margin-bottom:1rem;">
+          <input type="email" id="feedback-email" class="input-field" style="width:100%;" placeholder="Optional email if you'd like a reply" aria-label="Optional email" />
+        </div>
+        <button type="submit" class="btn-spark" style="width:100%;">Submit Feedback</button>
+      </form>
+      <div id="feedback-status" class="status-msg" role="status" aria-live="polite"></div>
+    </div>
+  </div>
+
+  <script src="../assets/site.js"></script>
+</body>
+</html>

@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#17324a" />
+  <title>Baseball QuoteSpark — Play the long game | Built on SwiftUI</title>
+  <meta name="description" content="Timeless words from baseball's greatest minds, collected to keep your head in the game. Built natively with SwiftUI for iOS." />
+  <meta property="og:title" content="Baseball QuoteSpark — Play the long game" />
+  <meta property="og:description" content="Timeless words from baseball's greatest minds, built natively on SwiftUI for a fast, fluid iOS experience." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://baseballquotespark.github.io/" />
+  <meta property="og:image" content="https://baseballquotespark.github.io/images/BaseballSmashBack2.jpeg" />
+  <link rel="stylesheet" href="assets/styles.css" />
+</head>
+<body data-root="">
+  <header class="site-nav" id="top">
+    <div class="container nav-inner">
+      <a class="brand-link" href="#top" aria-label="Baseball QuoteSpark home">
+        <span class="brand-diamond">
+          <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="1"/></svg>
+        </span>
+        <span class="brand-title">Baseball QuoteSpark</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="#top" class="active">Overview</a>
+        <a href="#swiftui">SwiftUI</a>
+        <a href="#features">Features</a>
+        <a href="#privacy">Privacy</a>
+        <a href="#support">Support</a>
+        <a href="landing/" class="nav-pill">Updates &amp; Landing →</a>
+      </nav>
+      <button class="nav-toggle" id="nav-toggle" aria-label="Toggle menu" aria-expanded="false">
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="18" y2="18"/></svg>
+      </button>
+      <div class="mobile-menu" id="mobile-menu">
+        <a href="#top">Overview</a>
+        <a href="#swiftui">Built on SwiftUI</a>
+        <a href="#features">Features</a>
+        <a href="#privacy">Privacy Policy</a>
+        <a href="#support">Support &amp; Contact</a>
+        <a href="landing/">Landing Page →</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Interactive Hero Section -->
+    <section class="hero-section">
+      <div class="container hero-grid">
+        <div>
+          <div class="hero-pills">
+            <span class="eyebrow-pill">
+              <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"/></svg>
+              Your daily dose of drive
+            </span>
+            <span class="swiftui-badge"><span class="dot"></span> Built Natively on SwiftUI · iOS</span>
+          </div>
+
+          <h1 class="hero-headline">Play the<br /><span class="accent">long game.</span></h1>
+          <p class="hero-lead">
+            Timeless words from baseball’s greatest minds, collected to keep your head in the game — whatever your game is. Crafted natively in <strong>SwiftUI</strong> for an effortless, fluid iOS experience.
+          </p>
+
+          <div class="hero-actions">
+            <button type="button" class="btn-spark" id="btn-spark-shuffle">
+              Find your next spark <span aria-hidden="true">→</span>
+            </button>
+            <a href="#swiftui" class="btn-ghost">
+              <span class="play-ring">
+                <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 3 20 12 6 21 6 3"/></svg>
+              </span>
+              See how it works
+            </a>
+          </div>
+
+          <div class="filter-bar" role="group" aria-label="Filter sample baseball quotes by theme">
+            <button type="button" class="chip active" data-theme-filter="All">All Sparks</button>
+            <button type="button" class="chip" data-theme-filter="Grit">Grit</button>
+            <button type="button" class="chip" data-theme-filter="Clutch">Clutch</button>
+            <button type="button" class="chip" data-theme-filter="Leadership">Leadership</button>
+            <button type="button" class="chip" data-theme-filter="Legends">Legends</button>
+            <button type="button" class="chip" data-theme-filter="Humor">Humor</button>
+            <button type="button" class="chip" data-theme-filter="Saved">★ Saved</button>
+          </div>
+
+          <div class="social-proof">
+            <div class="avatar-stack" aria-hidden="true">
+              <span style="background:#d95d39">BR</span>
+              <span style="background:#2f7772">HA</span>
+              <span style="background:#244b68">DJ</span>
+              <span style="background:#b67a43">JR</span>
+            </div>
+            <span><strong style="color:#17324a" id="saved-sparks-count">2,400+</strong> sparks saved this week · 260+ curated quotes</span>
+          </div>
+        </div>
+
+        <!-- Interactive SwiftUI App Preview & Quote Card -->
+        <div class="card-stage" id="quote">
+          <div class="ring-deco-left"></div>
+          <div class="ring-deco-right"></div>
+          <div class="keep-swinging-tag" id="hero-quote-badge">Keep swinging</div>
+          <div class="spark-card">
+            <span class="spark-ios-pill"> SwiftUI Live Deck Preview</span>
+            <img id="hero-quote-bg" src="images/BaseballSmashBack2.jpeg" alt="Baseball stadium scene behind QuoteSpark card" class="spark-card-bg" />
+            <div class="spark-overlay">
+              <div class="spark-meta">
+                <span id="hero-quote-theme">Today’s Spark · Grit</span>
+                <span id="hero-quote-counter">1 / 12</span>
+              </div>
+              <p class="spark-quote" id="hero-quote-text">“It’s hard to beat a person who never gives up.”</p>
+              <div class="spark-author-row">
+                <p class="spark-author" id="hero-quote-author">— Babe Ruth · Hall of Fame Legend</p>
+              </div>
+              <div class="spark-controls">
+                <div class="ctrl-group">
+                  <button type="button" class="icon-btn" id="btn-prev-quote" aria-label="Previous quote">← Prev</button>
+                  <button type="button" class="icon-btn" id="btn-next-quote" aria-label="Next quote">Next →</button>
+                </div>
+                <div class="ctrl-group">
+                  <button type="button" class="icon-btn" id="btn-fav-quote" aria-pressed="false">★ <span class="fav-label">Save</span></button>
+                  <button type="button" class="icon-btn" id="btn-copy-quote">Copy</button>
+                  <button type="button" class="icon-btn" id="btn-share-quote">Share</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Built on SwiftUI Showcase -->
+    <section class="section-navy" id="swiftui">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow-pill" style="background:rgba(255,250,241,0.12);border-color:rgba(255,250,241,0.25);color:#f0c7a7;">Native iOS Craftsmanship</span>
+          <h2>Built natively on SwiftUI for instant ballpark focus.</h2>
+          <p>Baseball QuoteSpark harnesses native SwiftUI animations, haptic feedback, Dynamic Type, and offline-first local storage so inspiration feels effortless every time you pick up your iPhone.</p>
+        </div>
+        <div class="grid-3">
+          <article class="swift-panel">
+            <h3>Fluid 120Hz Card Gestures</h3>
+            <p>Swipe seamlessly through an alternating-legend quote deck powered by native SwiftUI spring physics, frosted materials, and distraction-free tap-to-hide chrome.</p>
+          </article>
+          <article class="swift-panel">
+            <h3>Scenic Ballpark Backdrops</h3>
+            <p>Pair timeless baseball wisdom with golden-hour diamond photography or crisp gradient themes — rendered cleanly for one-tap iOS Share Sheet image export.</p>
+          </article>
+          <article class="swift-panel">
+            <h3>100% On-Device &amp; Offline</h3>
+            <p>All 260+ curated quotes from 24+ Hall of Fame icons load instantaneously with zero network lag, zero sign-in walls, and private on-device favorites.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="section-cream" id="features">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow-pill">Inside Baseball QuoteSpark</span>
+          <h2>Designed to keep your head in the game.</h2>
+          <p>Whether you’re stepping into a big presentation, coaching a youth roster, or grinding through a long season, find the exact perspective you need in seconds.</p>
+        </div>
+        <div class="grid-3">
+          <article class="feature-card">
+            <div class="feature-icon">01</div>
+            <h3>Curated Championship Categories</h3>
+            <p>Filter quotes across Focus, Success, Improvement, Appreciation, Perspectives, Grit, Leadership, and dugout Humor.</p>
+          </article>
+          <article class="feature-card">
+            <div class="feature-icon">02</div>
+            <h3>Instant Author &amp; Keyword Search</h3>
+            <p>Jump straight to Hank Aaron, Jackie Robinson, Roberto Clemente, Derek Jeter, Willie Stargell, Satchel Paige, and more.</p>
+          </article>
+          <article class="feature-card">
+            <div class="feature-icon">03</div>
+            <h3>Shareable Quote Cards</h3>
+            <p>Export high-resolution quote cards or copy clean text directly via the native iOS Share Sheet for teammates, group chats, and social posts.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Privacy Policy Section -->
+    <section class="section-sage" id="privacy">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow-pill">Privacy First</span>
+          <h2>Privacy Policy Summary</h2>
+          <p>Baseball QuoteSpark respects your privacy by design. No accounts, no ad networks, and no personal data harvesting.</p>
+        </div>
+        <div class="grid-2">
+          <div class="legal-card">
+            <h3>On-Device Data Only</h3>
+            <ul class="legal-list">
+              <li><strong>No Account Required:</strong> Browse, search, customize backgrounds, and save favorite quotes without registering or signing in.</li>
+              <li><strong>Local Preferences:</strong> Saved favorites and theme selections stay locally on your device using native iOS storage.</li>
+              <li><strong>Zero Tracking &amp; Ads:</strong> Baseball QuoteSpark embeds no third-party advertising SDKs, cross-app trackers, or behavioral analytics.</li>
+            </ul>
+          </div>
+          <div class="legal-card">
+            <h3>Voluntary Contact &amp; Full Policy</h3>
+            <ul class="legal-list">
+              <li><strong>Optional Feedback &amp; Updates:</strong> If you voluntarily send feedback or request email updates, your message is used solely to respond or deliver requested updates.</li>
+              <li><strong>Data Control:</strong> Clear local favorites anytime inside the app or by uninstalling; request removal of any email inquiry via support.</li>
+              <li><strong>Standalone App Store Policy URL:</strong> Read the complete policy at <a href="privacy/" style="color:#d95d39;font-weight:700;">baseballquotespark.github.io/privacy/ →</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Support & Contact Section -->
+    <section class="section-cream" id="support">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow-pill">Support &amp; FAQs</span>
+          <h2>Helpful answers &amp; direct support.</h2>
+          <p>Need assistance with categories, backgrounds, quote suggestions, or iOS compatibility? Check common questions below or contact us directly.</p>
+        </div>
+        <div class="grid-3" style="margin-bottom:2.25rem;">
+          <article class="feature-card">
+            <h3>Does it work offline?</h3>
+            <p>Yes. Every quote and ballpark background is bundled natively inside the SwiftUI app so you can read and save sparks anywhere — even in airplane mode.</p>
+          </article>
+          <article class="feature-card">
+            <h3>How do I share a quote card?</h3>
+            <p>Tap the Share button on any quote card to render a crisp image or plain-text attribution directly into the iOS Share Sheet, or use Copy Quote Text from the menu.</p>
+          </article>
+          <article class="feature-card">
+            <h3>Can I suggest a baseball quote?</h3>
+            <p>Absolutely! Use the in-app Feedback sheet, our <a href="landing/" style="color:#d95d39;font-weight:700;">Landing Page</a> feedback button, or email our team directly.</p>
+          </article>
+        </div>
+
+        <div class="cta-banner">
+          <div>
+            <h2>Have questions about Baseball QuoteSpark or need assistance with the options?</h2>
+            <p>Our team is ready to help you keep your inspiration in play. Visit our <a href="support/" style="color:#2f7772;font-weight:700;">Support Center</a> or email us anytime.</p>
+          </div>
+          <a class="btn-spark" href="mailto:baseballsmash1@gmail.com">
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+            Contact Us For Assistance
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <span class="font-display" style="font-weight:700;color:#17324a;">Baseball QuoteSpark</span>
+        <span style="margin-left:0.65rem;">· Built on SwiftUI · Made for the long game.</span>
+      </div>
+      <div class="footer-links">
+        <a href="landing/">Landing</a>
+        <a href="privacy/">Privacy Policy</a>
+        <a href="support/">Support</a>
+        <a href="https://github.com/baseballquotespark/baseballquotespark.github.io">GitHub</a>
+        <a href="mailto:baseballsmash1@gmail.com">baseballsmash1@gmail.com</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/site.js"></script>
+</body>
+</html>

@@ -342,7 +342,7 @@
         const list = loadSet(SIGNUP_KEY);
         list.add(email.toLowerCase());
         saveSet(SIGNUP_KEY, list);
-        signupStatus.textContent = "You’re on the list! We’ll send Baseball QuoteSpark SwiftUI launch & quote pack updates to " + email + ".";
+        signupStatus.textContent = "You’re on the list! We’ll send Baseball QuoteSpark Flutter launch & quote pack updates to " + email + ".";
         signupStatus.className = "status-msg show ok";
         signupForm.reset();
       });

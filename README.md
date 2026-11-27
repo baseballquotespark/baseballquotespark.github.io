@@ -1,6 +1,6 @@
 # Baseball QuoteSpark (`baseballquotespark.github.io`)
 
-Official overview and landing site for **Baseball QuoteSpark** — timeless words from baseball's greatest minds, built natively with **SwiftUI** for iOS.
+Official overview and landing site for **Baseball QuoteSpark** — timeless words from baseball's greatest minds, built in **Flutter** for iOS.
 
 ## Live Pages
 
@@ -12,10 +12,10 @@ Official overview and landing site for **Baseball QuoteSpark** — timeless word
 
 ## Highlights
 
-- **Built on SwiftUI:** Native iOS experience with smooth spring gestures, offline quote deck, scenic ballpark backgrounds, favorites, and instant quote card sharing.
+- **Built in Flutter:** Fluid 120Hz iOS experience with smooth spring gestures, offline quote deck, scenic ballpark backgrounds, favorites, and instant quote card sharing.
 - **Interactive QuoteSpark Hero:** Browse curated quotes across Grit, Clutch, Leadership, Legends, and Humor; shuffle sparks, save favorites locally, and copy or share quotes.
 - **Landing Page (`/landing`):** Features a centered email updates signup flow and a floating lower-right feedback modal.
-- **Tally Actions:** Includes right-side **Give Feedback** ([tally.so/r/Pd5Q8e](https://tally.so/r/Pd5Q8e)) and **Get Updates** ([tally.so/r/7R1l69](https://tally.so/r/7R1l69)) buttons alongside all existing actions.
+- **App Store & Feedback Actions:** Includes the official App Store download badge ([apps.apple.com](https://apps.apple.com/sa/app/baseball-quotespark/id6824148004)) and **Give Feedback** ([tally.so/r/Pd5Q8e](https://tally.so/r/Pd5Q8e)) directly below the quote preview card.
 - **Privacy-First:** Local on-device favorites storage, no account required, and zero third-party ad tracking.
 
 ## Contact

@@ -87,13 +87,13 @@ img { max-width: 100%; display: block; }
   font-size: 0.73rem; font-weight: 700; text-transform: uppercase;
   letter-spacing: 0.16em; color: var(--teal);
 }
-.swiftui-badge {
+.flutter-badge {
   display: inline-flex; align-items: center; gap: 0.45rem;
   padding: 0.42rem 0.85rem; border-radius: 999px;
   background: var(--navy); color: var(--surface);
   font-size: 0.73rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
 }
-.swiftui-badge .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--orange); }
+.flutter-badge .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--orange); }
 
 .btn-spark {
   display: inline-flex; align-items: center; justify-content: center; gap: 0.65rem;
@@ -308,12 +308,12 @@ img { max-width: 100%; display: block; }
 .feature-card h3 { font-size: 1.2rem; font-weight: 700; margin-bottom: 0.45rem; }
 .feature-card p { font-size: 0.94rem; color: var(--muted); }
 
-.swift-panel {
+.flutter-panel {
   background: rgba(255,250,241,0.07); border: 1px solid rgba(255,250,241,0.16);
   border-radius: 1.5rem; padding: 1.65rem;
 }
-.swift-panel h3 { font-size: 1.2rem; font-weight: 700; color: var(--peach); margin-bottom: 0.5rem; }
-.swift-panel p { font-size: 0.94rem; color: #d5e4e1; }
+.flutter-panel h3 { font-size: 1.2rem; font-weight: 700; color: var(--peach); margin-bottom: 0.5rem; }
+.flutter-panel p { font-size: 0.94rem; color: #d5e4e1; }
 
 /* Support Banner & Legal Cards */
 .cta-banner {

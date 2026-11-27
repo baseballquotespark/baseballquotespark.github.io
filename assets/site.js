@@ -388,5 +388,58 @@
         feedbackForm.reset();
       });
     }
+
+    // Baseball Stats Top 30 Directory Filtering & Search
+    const statsCards = Array.from(document.querySelectorAll(".stat-card[data-category]"));
+    const statsChips = document.querySelectorAll("[data-stats-cat]");
+    const statsSearch = document.getElementById("stats-search-input");
+    const statsCounter = document.getElementById("stats-results-counter");
+    const statsEmpty = document.getElementById("stats-empty-state");
+    const statsReset = document.getElementById("btn-reset-stats");
+
+    if (statsCards.length) {
+      let currentCat = "All";
+
+      function applyStatsFilter() {
+        const q = (statsSearch ? statsSearch.value : "").trim().toLowerCase();
+        let shown = 0;
+        statsCards.forEach((card) => {
+          const cat = card.getAttribute("data-category") || "";
+          const hay = (card.getAttribute("data-search") || card.textContent || "").toLowerCase();
+          const catOk = currentCat === "All" || cat === currentCat;
+          const qOk = !q || hay.includes(q);
+          const match = catOk && qOk;
+          card.style.display = match ? "" : "none";
+          if (match) shown++;
+        });
+        if (statsCounter) {
+          statsCounter.textContent = `Showing ${shown} of ${statsCards.length} curated resources`;
+        }
+        if (statsEmpty) {
+          statsEmpty.style.display = shown === 0 ? "block" : "none";
+        }
+      }
+
+      statsChips.forEach((chip) => {
+        chip.addEventListener("click", () => {
+          currentCat = chip.getAttribute("data-stats-cat") || "All";
+          statsChips.forEach((c) => c.classList.toggle("active", c === chip));
+          applyStatsFilter();
+        });
+      });
+
+      if (statsSearch) {
+        statsSearch.addEventListener("input", applyStatsFilter);
+      }
+
+      if (statsReset) {
+        statsReset.addEventListener("click", () => {
+          currentCat = "All";
+          if (statsSearch) statsSearch.value = "";
+          statsChips.forEach((c) => c.classList.toggle("active", c.getAttribute("data-stats-cat") === "All"));
+          applyStatsFilter();
+        });
+      }
+    }
   });
 })();

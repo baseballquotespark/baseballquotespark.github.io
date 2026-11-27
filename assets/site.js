@@ -10,15 +10,6 @@
       quote: "I always wanted to be considered a complete player. A guy who could run, hit, throw and play defense."
     },
     {
-      id: "ruth-never-gives-up",
-      author: "Babe Ruth",
-      era: "Hall of Fame Legend",
-      theme: "Grit",
-      badge: "Keep swinging",
-      bg: "images/BaseballSmashBack2.jpeg",
-      quote: "It’s hard to beat a person who never gives up."
-    },
-    {
       id: "aaron-seize-moment",
       author: "Hank Aaron",
       era: "755 Home Runs • Hall of Fame",
@@ -80,15 +71,6 @@
       badge: "Stay ahead",
       bg: "images/field12.jpg",
       quote: "Don’t look back. Something might be gaining on you."
-    },
-    {
-      id: "stengel-managing",
-      author: "Casey Stengel",
-      era: "7x World Series Manager",
-      theme: "Humor",
-      badge: "Dugout wit",
-      bg: "images/BaseballSmashBack2.jpeg",
-      quote: "The secret of successful managing is to keep the five guys who hate you away from the four guys who haven’t made up their minds."
     },
     {
       id: "gibson-pressure",
@@ -197,9 +179,6 @@
     if (explicitDefaultId) {
       const foundIdx = pool.findIndex((q) => q.id === explicitDefaultId);
       if (foundIdx >= 0) idx = foundIdx;
-    } else if (quoteAuthorEl && quoteAuthorEl.textContent.includes("Babe Ruth")) {
-      const ruthIdx = pool.findIndex((q) => q.id === "ruth-never-gives-up");
-      if (ruthIdx >= 0) idx = ruthIdx;
     }
 
     function filteredQuotes() {

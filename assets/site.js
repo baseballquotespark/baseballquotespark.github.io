@@ -1,6 +1,15 @@
 (function () {
   const QUOTES = [
     {
+      id: "winfield-complete-player",
+      author: "Dave Winfield",
+      era: "",
+      theme: "Legends",
+      badge: "Complete player",
+      bg: "images/BaseballSmashBack2.jpeg",
+      quote: "I always wanted to be considered a complete player. A guy who could run, hit, throw and play defense."
+    },
+    {
       id: "ruth-never-gives-up",
       author: "Babe Ruth",
       era: "Hall of Fame Legend",
@@ -182,7 +191,16 @@
     const favorites = loadSet(FAV_KEY);
     let activeTheme = "All";
     let pool = QUOTES.slice();
+    const quoteStageEl = document.getElementById("quote");
+    const explicitDefaultId = quoteStageEl ? quoteStageEl.getAttribute("data-default-quote") : null;
     let idx = 0;
+    if (explicitDefaultId) {
+      const foundIdx = pool.findIndex((q) => q.id === explicitDefaultId);
+      if (foundIdx >= 0) idx = foundIdx;
+    } else if (quoteAuthorEl && quoteAuthorEl.textContent.includes("Babe Ruth")) {
+      const ruthIdx = pool.findIndex((q) => q.id === "ruth-never-gives-up");
+      if (ruthIdx >= 0) idx = ruthIdx;
+    }
 
     function filteredQuotes() {
       if (activeTheme === "All") return QUOTES.slice();
@@ -197,7 +215,9 @@
       if (!quoteTextEl || !pool.length) return;
       const item = pool[idx % pool.length];
       quoteTextEl.textContent = "“" + item.quote + "”";
-      if (quoteAuthorEl) quoteAuthorEl.textContent = "— " + item.author + " · " + item.era;
+      if (quoteAuthorEl) {
+        quoteAuthorEl.textContent = item.era ? "— " + item.author + " · " + item.era : "— " + item.author;
+      }
       if (quoteThemeEl) quoteThemeEl.textContent = "Today’s Spark · " + item.theme;
       if (quoteBadgeEl) quoteBadgeEl.textContent = item.badge;
       if (quoteBgEl) quoteBgEl.src = resolveAsset(item.bg);

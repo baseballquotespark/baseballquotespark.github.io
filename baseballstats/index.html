@@ -183,14 +183,10 @@
               </div>
             </div>
 
-            <div class="right-cta-group" aria-label="Feedback and updates">
+            <div class="right-cta-group" aria-label="Feedback">
               <a href="https://tally.so/r/Pd5Q8e" target="_blank" rel="noopener noreferrer" class="btn-tally-feedback">
                 <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
                 Give Feedback
-              </a>
-              <a href="https://tally.so/r/7R1l69" target="_blank" rel="noopener noreferrer" class="btn-tally-updates">
-                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>
-                Get Updates
               </a>
             </div>
           </div>
@@ -584,18 +580,51 @@
       </div>
     </section>
 
-    <!-- Pair Stats With Daily Drive CTA -->
-    <section class="section-cream">
+    <!-- Bottom QuoteSpark App Preview Modal & Centered Download Button -->
+    <section class="section-cream" id="app-preview">
       <div class="container">
-        <div class="cta-banner">
-          <div>
-            <h2>Pair great baseball numbers with timeless baseball wisdom.</h2>
-            <p>Explore 260+ curated quotes from Hall of Fame legends inside the Flutter <strong>Baseball QuoteSpark</strong> app — or suggest a favorite stats site.</p>
+        <div class="section-head" style="text-align:center;margin:0 auto 2.25rem;">
+          <span class="eyebrow-pill">Baseball QuoteSpark · Flutter iOS App</span>
+          <h2>Pair great baseball numbers with timeless baseball wisdom.</h2>
+          <p style="margin-left:auto;margin-right:auto;">Preview the live QuoteSpark deck from Hall of Fame legends right below — or download the free iOS app on the App Store.</p>
+        </div>
+
+        <div class="card-stage" id="quote" data-default-quote="winfield-complete-player" style="max-width:540px;margin:0 auto;">
+          <div class="ring-deco-left"></div>
+          <div class="ring-deco-right"></div>
+          <div class="keep-swinging-tag" id="hero-quote-badge">Complete player</div>
+          <div class="spark-card">
+            <span class="spark-ios-pill">✦ Flutter Live Deck Preview</span>
+            <img id="hero-quote-bg" src="../images/BaseballSmashBack2.jpeg" alt="Baseball stadium scene behind QuoteSpark card" class="spark-card-bg" />
+            <div class="spark-overlay">
+              <div class="spark-meta">
+                <span id="hero-quote-theme">Today’s Spark · Legends</span>
+                <span id="hero-quote-counter">1 / 13</span>
+              </div>
+              <p class="spark-quote" id="hero-quote-text">“I always wanted to be considered a complete player. A guy who could run, hit, throw and play defense.”</p>
+              <div class="spark-author-row">
+                <p class="spark-author" id="hero-quote-author">— Dave Winfield</p>
+              </div>
+              <div class="spark-controls">
+                <div class="ctrl-group">
+                  <button type="button" class="icon-btn" id="btn-prev-quote" aria-label="Previous quote">← Prev</button>
+                  <button type="button" class="icon-btn" id="btn-next-quote" aria-label="Next quote">Next →</button>
+                </div>
+                <div class="ctrl-group">
+                  <button type="button" class="icon-btn" id="btn-fav-quote" aria-pressed="false">★ <span class="fav-label">Save</span></button>
+                  <button type="button" class="icon-btn" id="btn-copy-quote">Copy</button>
+                  <button type="button" class="icon-btn" id="btn-share-quote">Share</button>
+                </div>
+              </div>
+            </div>
           </div>
-          <div style="display:flex;gap:0.75rem;flex-wrap:wrap;">
-            <a class="btn-spark" href="../">Explore QuoteSpark →</a>
-            <a class="btn-tally-feedback" href="https://tally.so/r/Pd5Q8e" target="_blank" rel="noopener noreferrer">Suggest a Resource</a>
-          </div>
+        </div>
+
+        <div class="centered-download-stack" aria-label="Download Baseball QuoteSpark">
+          <a href="https://apps.apple.com/sa/app/baseball-quotespark/id6824148004" target="_blank" rel="noopener noreferrer" class="app-store-badge-link" style="width:192px;height:58px;" aria-label="Download Baseball QuoteSpark on the App Store">
+            <img src="../images/app-store-badge.png" alt="Available on the App Store" class="app-store-badge-img" />
+          </a>
+          <p class="app-store-invite" id="app-store-invite-sentence">Try the free Baseball QuoteSpark app today.</p>
         </div>
       </div>
     </section>

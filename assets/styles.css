@@ -131,6 +131,15 @@ img { max-width: 100%; display: block; }
   align-items: flex-start;
   gap: 0.48rem;
 }
+.centered-download-stack {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 0.55rem;
+  margin: 1.5rem auto 0;
+}
 .app-store-badge-link {
   display: inline-block;
   width: 186px;

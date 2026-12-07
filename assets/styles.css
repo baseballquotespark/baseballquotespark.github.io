@@ -188,6 +188,7 @@ img { max-width: 100%; display: block; }
 .btn-tally-feedback,
 .btn-tally-updates {
   display: inline-flex; align-items: center; justify-content: center; gap: 0.55rem;
+  border: none; cursor: pointer; font-family: inherit; line-height: 1.2;
   border-radius: 999px; padding: 0.82rem 1.35rem;
   font-size: 0.9rem; font-weight: 700; color: #fff;
   transition: transform 0.15s ease, box-shadow 0.15s ease;
@@ -197,6 +198,14 @@ img { max-width: 100%; display: block; }
   box-shadow: 0 6px 0 var(--orange-shadow);
 }
 .btn-tally-feedback:hover { transform: translateY(-2px); box-shadow: 0 8px 0 var(--orange-shadow); }
+.btn-tally-feedback:active { transform: translateY(1px); box-shadow: 0 4px 0 var(--orange-shadow); }
+.btn-tally-feedback:focus-visible,
+.feedback-fab:focus-visible,
+.modal-close-btn:focus-visible,
+.btn-spark:focus-visible {
+  outline: 3px solid var(--navy);
+  outline-offset: 2px;
+}
 .btn-tally-updates {
   background: var(--teal);
   box-shadow: 0 6px 0 #1f5450;
@@ -384,20 +393,76 @@ img { max-width: 100%; display: block; }
   position: fixed; inset: 0; z-index: 80;
   background: rgba(23, 50, 74, 0.58); backdrop-filter: blur(5px);
   display: none; place-items: center; padding: 1.25rem;
+  overflow-y: auto;
 }
 .modal-backdrop.open { display: grid; }
 .modal-panel {
   background: var(--surface); border: 2px solid var(--border-sage);
   border-radius: 1.75rem; width: 100%; max-width: 470px; padding: 1.75rem;
+  max-height: calc(100dvh - 2.5rem); overflow-y: auto;
   box-shadow: 0 25px 60px rgba(23, 50, 74, 0.3);
 }
-.modal-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 0.85rem; }
+.modal-header { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; margin-bottom: 0.55rem; }
+.modal-close-btn {
+  width: 36px; height: 36px; border-radius: 50%;
+  background: var(--sage-light); border: 1px solid var(--border-sage);
+  color: var(--navy); font-size: 1.35rem; font-weight: 700; line-height: 1;
+  display: grid; place-items: center; cursor: pointer; flex-shrink: 0;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+.modal-close-btn:hover { background: var(--orange); border-color: var(--orange); color: #fff; }
+.modal-subtitle { font-size: 0.96rem; color: var(--muted); margin-bottom: 0.95rem; line-height: 1.45; }
+.field-label {
+  display: block; font-size: 0.8rem; font-weight: 700;
+  text-transform: uppercase; letter-spacing: 0.08em;
+  color: var(--slate); margin-bottom: 0.45rem;
+}
+.field-meta-row {
+  display: flex; align-items: center; justify-content: space-between;
+  margin-top: 0.35rem; font-size: 0.78rem; color: var(--subtle);
+}
+.textarea-field[aria-invalid="true"],
+.input-field[aria-invalid="true"] {
+  border-color: #c0392b;
+  outline: 2px solid rgba(192, 57, 43, 0.25);
+}
+.hp-field-wrap {
+  position: absolute !important;
+  left: -9999px !important;
+  width: 1px !important;
+  height: 1px !important;
+  overflow: hidden !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+.btn-spark[disabled] {
+  opacity: 0.72;
+  cursor: wait;
+  transform: none;
+  box-shadow: 0 4px 0 var(--orange-shadow);
+}
+.btn-spinner {
+  width: 16px; height: 16px; border-radius: 50%;
+  border: 2.2px solid rgba(255, 255, 255, 0.35);
+  border-top-color: #fff;
+  animation: bqs-spin 0.7s linear infinite;
+  display: inline-block;
+}
+@keyframes bqs-spin {
+  to { transform: rotate(360deg); }
+}
 .rating-row { display: flex; gap: 0.45rem; margin: 0.65rem 0 1rem; }
 .rate-pill {
   flex: 1; padding: 0.5rem 0; border-radius: 0.75rem; border: 1px solid var(--border-sage);
   background: #fff; font-weight: 700; font-size: 0.85rem; cursor: pointer;
 }
 .rate-pill.active { background: var(--orange); color: #fff; border-color: var(--orange); }
+
+@media (max-width: 560px) {
+  .modal-backdrop { padding: 0.85rem; }
+  .modal-panel { padding: 1.35rem 1.2rem; border-radius: 1.35rem; max-height: calc(100dvh - 1.7rem); }
+  .textarea-field, .input-field { font-size: 1rem; }
+}
 
 /* Toast & Footer */
 .spark-toast {

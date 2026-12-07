@@ -104,6 +104,25 @@
   const FAV_KEY = "bqs_favorites_v1";
   const SIGNUP_KEY = "bqs_email_signups_v1";
   const FEEDBACK_KEY = "bqs_feedback_v1";
+  const FEEDBACK_MAX_LEN = 2000;
+  const FEEDBACK_SCRIPT_URL =
+    "https://script.google.com/macros/s/AKfycbwEa8rXX4CGhaDWz8O2fHMOFsjtZI0hY0--mnu1bphK6fUeJsxaD61USVwRNqWNZgsY/exec";
+
+  async function submitFeedbackToSheet(text) {
+    const params = new URLSearchParams({
+      feedback: text,
+      source: "website"
+    });
+    const uri = FEEDBACK_SCRIPT_URL + "?" + params.toString();
+    await window.fetch(uri, {
+      method: "POST",
+      mode: "no-cors",
+      headers: {
+        "Content-Type": "application/x-www-form-urlencoded"
+      },
+      body: params.toString()
+    });
+  }
 
   function resolveAsset(relPath) {
     const prefix = document.body.getAttribute("data-root") || "";
@@ -327,16 +346,28 @@
       });
     }
 
-    // Floating Bottom-Right Feedback Modal
-    const fabBtn = document.getElementById("btn-feedback-fab");
+    // On-Page Feedback Modal (Main Overview, Landing, and Stats Pages)
+    const openFeedbackBtns = document.querySelectorAll("[data-open-feedback], #btn-feedback-fab");
     const modal = document.getElementById("feedback-modal");
+    const modalPanel = modal ? modal.querySelector(".modal-panel") : null;
     const closeModalBtn = document.getElementById("btn-close-feedback");
     const feedbackForm = document.getElementById("feedback-form");
     const feedbackMsg = document.getElementById("feedback-message");
     const feedbackEmail = document.getElementById("feedback-email");
+    const feedbackHp = document.getElementById("feedback-website-hp");
+    const feedbackCharCount = document.getElementById("feedback-char-count");
+    const feedbackSubmitBtn = document.getElementById("btn-submit-feedback");
     const feedbackStatus = document.getElementById("feedback-status");
     const rateButtons = document.querySelectorAll("[data-rating]");
+    const defaultSubmitLabel = feedbackSubmitBtn ? feedbackSubmitBtn.textContent.trim() : "Submit";
     let selectedRating = "5";
+    let isSubmittingFeedback = false;
+    let lastFocusedTrigger = null;
+
+    function updateCharCount() {
+      if (!feedbackCharCount || !feedbackMsg) return;
+      feedbackCharCount.textContent = feedbackMsg.value.length + " / " + FEEDBACK_MAX_LEN;
+    }
 
     rateButtons.forEach((btn) => {
       btn.addEventListener("click", () => {
@@ -345,46 +376,186 @@
       });
     });
 
-    function setModal(open) {
-      if (!modal) return;
-      modal.classList.toggle("open", open);
-      modal.setAttribute("aria-hidden", String(!open));
-      if (open && feedbackMsg) feedbackMsg.focus();
+    function getFocusableModalElements() {
+      if (!modalPanel) return [];
+      const candidates = modalPanel.querySelectorAll(
+        'button:not([disabled]), [href], input:not([disabled]):not([type="hidden"]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'
+      );
+      return Array.from(candidates).filter(
+        (el) => !el.closest(".hp-field-wrap") && el.getAttribute("tabindex") !== "-1"
+      );
     }
 
-    if (fabBtn && modal) {
-      fabBtn.addEventListener("click", () => setModal(true));
-      if (closeModalBtn) closeModalBtn.addEventListener("click", () => setModal(false));
+    function setModal(open, triggerEl) {
+      if (!modal) return;
+      if (open) {
+        lastFocusedTrigger = triggerEl || document.activeElement;
+        modal.classList.add("open");
+        modal.setAttribute("aria-hidden", "false");
+        document.body.style.overflow = "hidden";
+        if (feedbackStatus && !isSubmittingFeedback) {
+          feedbackStatus.textContent = "";
+          feedbackStatus.className = "status-msg";
+        }
+        if (feedbackMsg) {
+          feedbackMsg.removeAttribute("aria-invalid");
+          updateCharCount();
+          setTimeout(() => feedbackMsg.focus(), 10);
+        }
+      } else {
+        modal.classList.remove("open");
+        modal.setAttribute("aria-hidden", "true");
+        document.body.style.overflow = "";
+        if (lastFocusedTrigger && typeof lastFocusedTrigger.focus === "function") {
+          lastFocusedTrigger.focus();
+        }
+      }
+    }
+
+    if (modal && openFeedbackBtns.length) {
+      openFeedbackBtns.forEach((btn) => {
+        btn.addEventListener("click", (e) => {
+          e.preventDefault();
+          setModal(true, btn);
+        });
+      });
+      if (closeModalBtn) {
+        closeModalBtn.addEventListener("click", () => setModal(false));
+      }
       modal.addEventListener("click", (e) => {
         if (e.target === modal) setModal(false);
       });
       document.addEventListener("keydown", (e) => {
-        if (e.key === "Escape" && modal.classList.contains("open")) setModal(false);
+        if (!modal.classList.contains("open")) return;
+        if (e.key === "Escape") {
+          e.preventDefault();
+          setModal(false);
+          return;
+        }
+        if (e.key === "Tab") {
+          const focusables = getFocusableModalElements();
+          if (!focusables.length) return;
+          const first = focusables[0];
+          const last = focusables[focusables.length - 1];
+          if (e.shiftKey) {
+            if (document.activeElement === first || !modalPanel.contains(document.activeElement)) {
+              e.preventDefault();
+              last.focus();
+            }
+          } else {
+            if (document.activeElement === last || !modalPanel.contains(document.activeElement)) {
+              e.preventDefault();
+              first.focus();
+            }
+          }
+        }
+      });
+    }
+
+    if (feedbackMsg) {
+      feedbackMsg.addEventListener("input", () => {
+        feedbackMsg.removeAttribute("aria-invalid");
+        updateCharCount();
+        if (feedbackStatus && feedbackStatus.classList.contains("err")) {
+          feedbackStatus.textContent = "";
+          feedbackStatus.className = "status-msg";
+        }
+      });
+    }
+
+    if (feedbackEmail) {
+      feedbackEmail.addEventListener("input", () => {
+        feedbackEmail.removeAttribute("aria-invalid");
       });
     }
 
     if (feedbackForm && feedbackMsg && feedbackStatus) {
-      feedbackForm.addEventListener("submit", (e) => {
+      feedbackForm.addEventListener("submit", async (e) => {
         e.preventDefault();
-        const text = feedbackMsg.value.trim();
-        if (text.length < 3) {
-          feedbackStatus.textContent = "Please add a short note before submitting feedback.";
-          feedbackStatus.className = "status-msg show err";
+        if (isSubmittingFeedback) return;
+
+        // Honeypot check: silently succeed without hitting Apps Script
+        if (feedbackHp && feedbackHp.value.trim() !== "") {
+          feedbackStatus.textContent = "Appreciate your feedback!";
+          feedbackStatus.className = "status-msg show ok";
+          feedbackForm.reset();
+          updateCharCount();
           return;
         }
+
+        const text = feedbackMsg.value.trim();
+        if (!text) {
+          feedbackMsg.setAttribute("aria-invalid", "true");
+          feedbackStatus.textContent = "Please enter your feedback before submitting.";
+          feedbackStatus.className = "status-msg show err";
+          feedbackMsg.focus();
+          return;
+        }
+        if (text.length > FEEDBACK_MAX_LEN) {
+          feedbackMsg.setAttribute("aria-invalid", "true");
+          feedbackStatus.textContent = "Please keep your feedback under 2,000 characters.";
+          feedbackStatus.className = "status-msg show err";
+          feedbackMsg.focus();
+          return;
+        }
+
+        const replyEmail = feedbackEmail ? feedbackEmail.value.trim() : "";
+        if (replyEmail && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(replyEmail)) {
+          feedbackEmail.setAttribute("aria-invalid", "true");
+          feedbackStatus.textContent = "Please enter a valid email address or leave the email field blank.";
+          feedbackStatus.className = "status-msg show err";
+          feedbackEmail.focus();
+          return;
+        }
+
+        let sheetText = text;
+        if (rateButtons.length || replyEmail) {
+          const metaParts = [];
+          if (rateButtons.length) metaParts.push("Rating: " + selectedRating + "/5");
+          if (replyEmail) metaParts.push("Email: " + replyEmail);
+          sheetText = text + " [" + metaParts.join(", ") + "]";
+        }
+
+        isSubmittingFeedback = true;
+        if (feedbackSubmitBtn) {
+          feedbackSubmitBtn.disabled = true;
+          feedbackSubmitBtn.setAttribute("aria-busy", "true");
+          feedbackSubmitBtn.innerHTML = '<span class="btn-spinner" aria-hidden="true"></span> Sending…';
+        }
+        feedbackStatus.textContent = "Sending your feedback…";
+        feedbackStatus.className = "status-msg show";
+
         try {
-          const existing = JSON.parse(localStorage.getItem(FEEDBACK_KEY) || "[]");
-          existing.unshift({
-            rating: selectedRating,
-            email: feedbackEmail ? feedbackEmail.value.trim() : "",
-            message: text,
-            at: new Date().toISOString()
-          });
-          localStorage.setItem(FEEDBACK_KEY, JSON.stringify(existing.slice(0, 30)));
-        } catch (_) {}
-        feedbackStatus.textContent = "Appreciate your feedback! Your note (" + selectedRating + "/5) has been recorded for the Baseball QuoteSpark team.";
-        feedbackStatus.className = "status-msg show ok";
-        feedbackForm.reset();
+          await submitFeedbackToSheet(sheetText);
+          try {
+            const existing = JSON.parse(localStorage.getItem(FEEDBACK_KEY) || "[]");
+            existing.unshift({
+              text,
+              rating: rateButtons.length ? selectedRating : undefined,
+              email: replyEmail || undefined,
+              source: "website",
+              at: new Date().toISOString()
+            });
+            localStorage.setItem(FEEDBACK_KEY, JSON.stringify(existing.slice(0, 30)));
+          } catch (_) {}
+
+          feedbackStatus.textContent = "Appreciate your feedback! Your note has been sent to the Baseball QuoteSpark team.";
+          feedbackStatus.className = "status-msg show ok";
+          feedbackForm.reset();
+          selectedRating = "5";
+          rateButtons.forEach((b) => b.classList.toggle("active", b.getAttribute("data-rating") === "5"));
+          updateCharCount();
+        } catch (_) {
+          feedbackStatus.textContent = "Could not send feedback right now. Please check your connection and try again.";
+          feedbackStatus.className = "status-msg show err";
+        } finally {
+          isSubmittingFeedback = false;
+          if (feedbackSubmitBtn) {
+            feedbackSubmitBtn.disabled = false;
+            feedbackSubmitBtn.setAttribute("aria-busy", "false");
+            feedbackSubmitBtn.textContent = defaultSubmitLabel;
+          }
+        }
       });
     }
 

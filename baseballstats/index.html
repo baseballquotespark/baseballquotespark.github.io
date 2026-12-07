@@ -188,10 +188,10 @@
             </div>
 
             <div class="right-cta-group" aria-label="Feedback">
-              <a href="https://tally.so/r/Pd5Q8e" target="_blank" rel="noopener noreferrer" class="btn-tally-feedback">
-                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+              <button type="button" id="btn-give-feedback" data-open-feedback aria-haspopup="dialog" aria-controls="feedback-modal" class="btn-tally-feedback">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
                 Give Feedback
-              </a>
+              </button>
             </div>
           </div>
         </div>
@@ -648,6 +648,36 @@
       </div>
     </div>
   </footer>
+
+  <!-- On-Page Feedback Modal -->
+  <div class="modal-backdrop" id="feedback-modal" role="dialog" aria-modal="true" aria-labelledby="feedback-modal-title" aria-describedby="feedback-modal-desc" aria-hidden="true">
+    <div class="modal-panel">
+      <div class="modal-header">
+        <h3 id="feedback-modal-title" style="font-size:1.35rem;font-weight:800;">Give Feedback</h3>
+        <button type="button" id="btn-close-feedback" class="modal-close-btn" aria-label="Close feedback dialog">×</button>
+      </div>
+      <p id="feedback-modal-desc" class="modal-subtitle">Do you have any suggestions to improve our app?</p>
+
+      <form id="feedback-form" novalidate>
+        <div class="hp-field-wrap" aria-hidden="true">
+          <label for="feedback-website-hp">Website</label>
+          <input type="text" id="feedback-website-hp" name="website" tabindex="-1" autocomplete="off" />
+        </div>
+
+        <div style="margin-bottom:1rem;">
+          <label for="feedback-message" class="field-label">Your Feedback</label>
+          <textarea id="feedback-message" name="feedback" class="textarea-field" rows="5" maxlength="2000" placeholder="Enter your feedback here..." aria-describedby="feedback-char-count feedback-status" required></textarea>
+          <div class="field-meta-row">
+            <span>Sent directly to the Baseball QuoteSpark team</span>
+            <span id="feedback-char-count" aria-live="off">0 / 2000</span>
+          </div>
+        </div>
+
+        <button type="submit" id="btn-submit-feedback" class="btn-spark" style="width:100%;">Submit</button>
+      </form>
+      <div id="feedback-status" class="status-msg" role="status" aria-live="polite"></div>
+    </div>
+  </div>
 
   <script src="../assets/site.js"></script>
 </body>

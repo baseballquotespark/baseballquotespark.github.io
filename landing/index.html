@@ -130,10 +130,10 @@
               </a>
               <p class="app-store-invite" id="app-store-invite-sentence">Try the free Baseball QuoteSpark app today.</p>
             </div>
-            <a href="https://tally.so/r/Pd5Q8e" target="_blank" rel="noopener noreferrer" class="btn-tally-feedback" style="margin-top:0.2rem;">
-              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+            <button type="button" id="btn-give-feedback" data-open-feedback aria-haspopup="dialog" aria-controls="feedback-modal" class="btn-tally-feedback" style="margin-top:0.2rem;">
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
               Give Feedback
-            </a>
+            </button>
           </div>
         </div>
       </div>
@@ -203,15 +203,20 @@
   </button>
 
   <!-- Interactive Feedback Modal -->
-  <div class="modal-backdrop" id="feedback-modal" role="dialog" aria-modal="true" aria-labelledby="feedback-modal-title" aria-hidden="true">
+  <div class="modal-backdrop" id="feedback-modal" role="dialog" aria-modal="true" aria-labelledby="feedback-modal-title" aria-describedby="feedback-modal-desc" aria-hidden="true">
     <div class="modal-panel">
       <div class="modal-header">
         <h3 id="feedback-modal-title" style="font-size:1.35rem;font-weight:800;">Share Your QuoteSpark Feedback</h3>
-        <button type="button" id="btn-close-feedback" aria-label="Close feedback dialog" style="background:transparent;border:none;font-size:1.4rem;font-weight:700;cursor:pointer;">×</button>
+        <button type="button" id="btn-close-feedback" class="modal-close-btn" aria-label="Close feedback dialog">×</button>
       </div>
-      <p style="font-size:0.92rem;color:#5a7180;margin-bottom:0.65rem;">Have a favorite baseball legend, quote suggestion, or idea for the Flutter app?</p>
+      <p id="feedback-modal-desc" style="font-size:0.92rem;color:#5a7180;margin-bottom:0.65rem;">Have a favorite baseball legend, quote suggestion, or idea for the Flutter app?</p>
 
       <form id="feedback-form" novalidate>
+        <div class="hp-field-wrap" aria-hidden="true">
+          <label for="feedback-website-hp">Website</label>
+          <input type="text" id="feedback-website-hp" name="website" tabindex="-1" autocomplete="off" />
+        </div>
+
         <label style="font-size:0.8rem;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;color:#406176;">How’s your experience?</label>
         <div class="rating-row" role="group" aria-label="Rating out of 5">
           <button type="button" class="rate-pill" data-rating="1">1 ★</button>
@@ -222,12 +227,12 @@
         </div>
 
         <div style="margin-bottom:0.75rem;">
-          <textarea id="feedback-message" class="textarea-field" placeholder="Tell us which quotes, categories, or features you'd love to see..." aria-label="Feedback message" required></textarea>
+          <textarea id="feedback-message" name="feedback" class="textarea-field" rows="4" maxlength="2000" placeholder="Tell us which quotes, categories, or features you'd love to see..." aria-label="Feedback message" aria-describedby="feedback-status" required></textarea>
         </div>
         <div style="margin-bottom:1rem;">
           <input type="email" id="feedback-email" class="input-field" style="width:100%;" placeholder="Optional email if you'd like a reply" aria-label="Optional email" />
         </div>
-        <button type="submit" class="btn-spark" style="width:100%;">Submit Feedback</button>
+        <button type="submit" id="btn-submit-feedback" class="btn-spark" style="width:100%;">Submit Feedback</button>
       </form>
       <div id="feedback-status" class="status-msg" role="status" aria-live="polite"></div>
     </div>

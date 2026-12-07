@@ -304,11 +304,10 @@ img { max-width: 100%; display: block; }
 /* Content Sections */
 .section-sage { background: var(--sage); padding: 4.5rem 0; }
 .section-cream { background: var(--bg-cream); padding: 4.5rem 0; }
-.section-navy { background: var(--navy); color: var(--surface); padding: 4.5rem 0; }
+.hero-section + .section-cream { border-top: 1px solid var(--border-warm); }
 .section-head { max-width: 44rem; margin-bottom: 2.5rem; }
 .section-head h2 { font-size: clamp(1.9rem, 3.6vw, 2.75rem); font-weight: 800; letter-spacing: -0.035em; margin-top: 0.65rem; }
 .section-head p { margin-top: 0.65rem; color: var(--muted); font-size: 1.04rem; }
-.section-navy .section-head p { color: #b9d2ce; }
 
 .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.35rem; }
 .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem; }
@@ -325,13 +324,6 @@ img { max-width: 100%; display: block; }
 }
 .feature-card h3 { font-size: 1.2rem; font-weight: 700; margin-bottom: 0.45rem; }
 .feature-card p { font-size: 0.94rem; color: var(--muted); }
-
-.flutter-panel {
-  background: rgba(255,250,241,0.07); border: 1px solid rgba(255,250,241,0.16);
-  border-radius: 1.5rem; padding: 1.65rem;
-}
-.flutter-panel h3 { font-size: 1.2rem; font-weight: 700; color: var(--peach); margin-bottom: 0.5rem; }
-.flutter-panel p { font-size: 0.94rem; color: #d5e4e1; }
 
 /* Support Banner & Legal Cards */
 .cta-banner {

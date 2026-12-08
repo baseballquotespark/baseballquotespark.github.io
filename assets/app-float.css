@@ -44,7 +44,9 @@
 .app-float-cta:hover { background: #244b68; }
 .app-float-cta:focus-visible { outline: 3px solid #b67a43; outline-offset: -3px; }
 
-/* Hero: app background image across the top of the card */
+/* Hero: app background image across the top of the card (clickable) */
+.app-float-hero-link { display: block; }
+.app-float-hero-link:focus-visible { outline: 3px solid #b67a43; outline-offset: -3px; }
 .app-float-hero {
   display: block;
   width: 100%;

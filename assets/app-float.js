@@ -26,7 +26,9 @@
     card.innerHTML =
       '<button type="button" class="app-float-close" aria-label="Dismiss app download card">×</button>' +
       '<a class="app-float-cta" href="' + APP_STORE_URL + '" target="_blank" rel="noopener noreferrer">Try Baseball QuoteSpark Free on iOS for Baseball Quotes - Click Here</a>' +
-      '<img class="app-float-hero" src="' + asset("images/BaseballSmashBack2.jpeg") + '" alt="Baseball stadium scene — Baseball QuoteSpark app background" />' +
+      '<a class="app-float-hero-link" href="' + APP_STORE_URL + '" target="_blank" rel="noopener noreferrer" aria-label="Download Baseball QuoteSpark on the App Store">' +
+        '<img class="app-float-hero" src="' + asset("images/BaseballSmashBack2.jpeg") + '" alt="Baseball stadium scene — Baseball QuoteSpark app background" />' +
+      "</a>" +
       '<div class="app-float-body">' +
         '<a class="app-float-badge" href="' + APP_STORE_URL + '" target="_blank" rel="noopener noreferrer" aria-label="Download Baseball QuoteSpark on the App Store">' +
           '<img src="' + asset("images/app-store-badge.png") + '" alt="Download on the App Store" width="400" height="120" />' +

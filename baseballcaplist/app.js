@@ -266,6 +266,8 @@ function persist() {
    -------------------------------------------------------------------------- */
 
 const GROUP_WEIGHTS = { league: 0.34, fit: 0.30, edition: 0.22, perk: 0.14 };
+// State group names → retailer.strengths keys (plural in the data model)
+const STRENGTH_KEY = { league: "leagues", fit: "fits", edition: "editions" };
 
 function perkSatisfied(retailer, perkId) {
   if (perkId === "sale") return Boolean(retailer.activePromo);
@@ -277,7 +279,7 @@ function perkSatisfied(retailer, perkId) {
 // Average strength for a group: selected options only, or whole catalog if none selected
 function groupScore(retailer, group) {
   const sel = state[group];
-  const strengths = retailer.strengths[group];
+  const strengths = retailer.strengths[STRENGTH_KEY[group]];
   if (!strengths) return null; // perk handled separately
   const values = sel.size ? [...sel] : Object.keys(strengths);
   const avg = values.reduce((sum, v) => sum + (strengths[v] || 0), 0) / values.length;
@@ -312,8 +314,9 @@ function matchReasons(retailer, score) {
     ["league", LEAGUES], ["fit", FITS], ["edition", EDITIONS],
   ];
   for (const [group, options] of groups) {
+    const strengths = retailer.strengths[STRENGTH_KEY[group]] || {};
     for (const opt of state[group]) {
-      const s = retailer.strengths[group][opt] || 0;
+      const s = strengths[opt] || 0;
       if (s >= 8) reasons.push({ text: `Top pick for ${GROUP_LABELS[group]}: ${opt}`, pts: s });
       else if (s >= 6) reasons.push({ text: `Carries ${opt}`, pts: s });
     }

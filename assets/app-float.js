@@ -29,13 +29,12 @@
     card.setAttribute("aria-label", "Download Baseball QuoteSpark on the App Store");
     card.innerHTML =
       '<button type="button" class="app-float-close" aria-label="Dismiss app download card">×</button>' +
-      '<div class="app-float-inner">' +
-        '<img class="app-float-logo" src="' + asset("images/logo.png") + '" alt="" width="44" height="44" />' +
-        '<div><strong>Baseball QuoteSpark</strong><span>Timeless baseball wisdom — free on iOS</span></div>' +
-      "</div>" +
-      '<a class="app-float-badge" href="' + APP_STORE_URL + '" target="_blank" rel="noopener noreferrer" aria-label="Download Baseball QuoteSpark on the App Store">' +
-        '<img src="' + asset("images/app-store-badge.png") + '" alt="Download on the App Store" width="400" height="120" />' +
-      "</a>";
+      '<img class="app-float-hero" src="' + asset("images/BaseballSmashBack2.jpeg") + '" alt="Baseball stadium scene — Baseball QuoteSpark app background" />' +
+      '<div class="app-float-body">' +
+        '<a class="app-float-badge" href="' + APP_STORE_URL + '" target="_blank" rel="noopener noreferrer" aria-label="Download Baseball QuoteSpark on the App Store">' +
+          '<img src="' + asset("images/app-store-badge.png") + '" alt="Download on the App Store" width="400" height="120" />' +
+        "</a>" +
+      "</div>";
 
     card.querySelector(".app-float-close").addEventListener("click", function () {
       try { localStorage.setItem(DISMISS_KEY, "1"); } catch (_) {}

@@ -4,7 +4,8 @@
    Enabled per page via <body data-app-float="always|bottom">:
      - "always": card is fixed bottom-right for the whole visit
      - "bottom": card only appears when the visitor reaches the page bottom
-   Dismissal is remembered in localStorage. Requires app-float.css.
+   Dismissal lasts for the browser session only (sessionStorage), so the
+   card reappears on each new visit. Requires app-float.css.
    ========================================================================== */
 (function () {
   "use strict";
@@ -19,7 +20,7 @@
   }
 
   function dismissed() {
-    try { return localStorage.getItem(DISMISS_KEY) === "1"; } catch (_) { return false; }
+    try { return sessionStorage.getItem(DISMISS_KEY) === "1"; } catch (_) { return false; }
   }
 
   function buildCard() {
@@ -38,7 +39,7 @@
       "</div>";
 
     card.querySelector(".app-float-close").addEventListener("click", function () {
-      try { localStorage.setItem(DISMISS_KEY, "1"); } catch (_) {}
+      try { sessionStorage.setItem(DISMISS_KEY, "1"); } catch (_) {}
       card.remove();
     });
     return card;

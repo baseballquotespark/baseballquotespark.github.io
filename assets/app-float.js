@@ -1,0 +1,73 @@
+/* ==========================================================================
+   app-float.js — floating iOS app-download card (bottom-right)
+
+   Enabled per page via <body data-app-float="always|bottom">:
+     - "always": card is fixed bottom-right for the whole visit
+     - "bottom": card only appears when the visitor reaches the page bottom
+   Dismissal is remembered in localStorage. Requires app-float.css.
+   ========================================================================== */
+(function () {
+  "use strict";
+
+  var DISMISS_KEY = "bqs_appfloat_dismissed_v1";
+  var APP_STORE_URL = "https://apps.apple.com/sa/app/baseball-quotespark/id6824148004";
+  var BOTTOM_THRESHOLD = 160; // px from page bottom that counts as "reached bottom"
+
+  function asset(relPath) {
+    var prefix = document.body.getAttribute("data-root") || "";
+    return prefix + relPath;
+  }
+
+  function dismissed() {
+    try { return localStorage.getItem(DISMISS_KEY) === "1"; } catch (_) { return false; }
+  }
+
+  function buildCard() {
+    var card = document.createElement("aside");
+    card.className = "app-float-card";
+    card.setAttribute("role", "complementary");
+    card.setAttribute("aria-label", "Download Baseball QuoteSpark on the App Store");
+    card.innerHTML =
+      '<button type="button" class="app-float-close" aria-label="Dismiss app download card">×</button>' +
+      '<div class="app-float-inner">' +
+        '<img class="app-float-logo" src="' + asset("images/logo.png") + '" alt="" width="44" height="44" />' +
+        '<div><strong>Baseball QuoteSpark</strong><span>Timeless baseball wisdom — free on iOS</span></div>' +
+      "</div>" +
+      '<a class="app-float-badge" href="' + APP_STORE_URL + '" target="_blank" rel="noopener noreferrer" aria-label="Download Baseball QuoteSpark on the App Store">' +
+        '<img src="' + asset("images/app-store-badge.png") + '" alt="Download on the App Store" width="400" height="120" />' +
+      "</a>";
+
+    card.querySelector(".app-float-close").addEventListener("click", function () {
+      try { localStorage.setItem(DISMISS_KEY, "1"); } catch (_) {}
+      card.remove();
+    });
+    return card;
+  }
+
+  function nearBottom() {
+    var doc = document.documentElement;
+    return window.scrollY + window.innerHeight >= doc.scrollHeight - BOTTOM_THRESHOLD;
+  }
+
+  document.addEventListener("DOMContentLoaded", function () {
+    var mode = document.body.getAttribute("data-app-float");
+    if (!mode || dismissed()) return;
+
+    var card = buildCard();
+    document.body.appendChild(card);
+
+    if (mode === "bottom") {
+      // Reveal only when the visitor reaches the bottom of the page
+      function update() {
+        card.classList.toggle("show", nearBottom());
+        card.classList.toggle("hide", !nearBottom());
+      }
+      window.addEventListener("scroll", update, { passive: true });
+      window.addEventListener("resize", update);
+      update();
+    } else {
+      // "always" — gentle slide-in shortly after load
+      setTimeout(function () { card.classList.add("show"); }, 900);
+    }
+  });
+})();

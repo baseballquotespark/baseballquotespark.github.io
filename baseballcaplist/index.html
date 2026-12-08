@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <!-- Analytics Script -->
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-TNH2J77Z"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+  </script>
+
+  <title>CapFinder — Your Smart Guide to Buying the Right Baseball Cap Online</title>
+  <meta name="description" content="CapFinder matches you with the best online baseball cap retailers based on your league, fit, edition, material, and budget preferences — with live match scores and side-by-side comparison.">
+  <meta name="keywords" content="baseball caps online, buy baseball hats, MLB fitted caps, 59FIFTY, snapback, dad hat, Cooperstown throwback, side patch exclusive, wool flannel cap, corduroy cap, best place to buy baseball caps, cap retailer comparison">
+  <link rel="canonical" href="https://baseballquotespark.github.io/baseballcaplist/">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#17324a">
+
+  <link rel="icon" href="../favicon.ico" sizes="any">
+  <link rel="icon" href="../icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../apple-touch-icon.png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body data-root="../">
+  <header class="site-nav" id="top">
+    <div class="container nav-inner">
+      <a class="brand-link" href="../">
+        <span class="brand-diamond">
+          <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="1"/></svg>
+        </span>
+        <span class="brand-title">Baseball QuoteSpark</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="../">Overview</a>
+        <a href="./" class="active">CapFinder</a>
+        <a href="../support/">Support</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero / Search -->
+    <section class="cf-hero">
+      <div class="container">
+        <span class="eyebrow-pill">Shopping Compass · 10 Top U.S. Retailers</span>
+        <h1 class="cf-title">CapFinder</h1>
+        <p class="cf-subtitle">Your smart guide to buying the right baseball cap online. Tell us your league, fit, edition, and budget — we'll score every major retailer and show you exactly why it's a match.</p>
+
+        <div class="cf-search-wrap">
+          <label for="cf-search" class="cf-search-label">Search teams, styles, or stores</label>
+          <div class="cf-search-box">
+            <svg class="cf-search-icon" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+            <input type="search" id="cf-search" class="cf-search-input" placeholder="Try “Yankees fitted”, “dad hat”, or “Lids”…" autocomplete="off" aria-expanded="false" aria-controls="cf-suggestions" aria-autocomplete="list" />
+            <button type="button" id="cf-search-clear" class="cf-search-clear" aria-label="Clear search" hidden>×</button>
+          </div>
+          <ul class="cf-suggestions" id="cf-suggestions" role="listbox" aria-label="Search suggestions" hidden></ul>
+        </div>
+
+        <div class="cf-presets" role="group" aria-label="Quick-select presets">
+          <span class="cf-presets-label">Quick picks:</span>
+          <button type="button" class="cf-preset" data-preset="side-patch">Rare Side-Patch Collector</button>
+          <button type="button" class="cf-preset" data-preset="dad-hat">Broken-In Dad Hat</button>
+          <button type="button" class="cf-preset" data-preset="wool">Vintage Wool Heritage</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- App layout: filter sidebar + results -->
+    <section class="cf-app container" id="cf-app">
+      <!-- Mobile filter toggle -->
+      <button type="button" class="cf-filters-toggle" id="cf-filters-toggle" aria-expanded="false" aria-controls="cf-filters">
+        <span>Filters</span>
+        <span class="cf-active-count" id="cf-active-count" hidden>0</span>
+        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+      </button>
+
+      <div class="cf-layout">
+        <!-- Filter sidebar -->
+        <aside class="cf-filters" id="cf-filters" aria-label="Retailer match filters">
+          <div class="cf-filters-head">
+            <h2>Match Filters</h2>
+            <button type="button" class="cf-reset" id="cf-reset">Reset All</button>
+          </div>
+
+          <fieldset class="cf-group" data-group="league">
+            <legend>League</legend>
+            <div class="cf-pills" role="group" aria-label="League filters"></div>
+          </fieldset>
+
+          <fieldset class="cf-group" data-group="fit">
+            <legend>Fit &amp; Crown Style</legend>
+            <div class="cf-pills" role="group" aria-label="Fit and crown style filters"></div>
+          </fieldset>
+
+          <fieldset class="cf-group" data-group="edition">
+            <legend>Edition &amp; Material</legend>
+            <div class="cf-pills" role="group" aria-label="Edition and material filters"></div>
+          </fieldset>
+
+          <fieldset class="cf-group" data-group="perk">
+            <legend>Price &amp; Perks</legend>
+            <div class="cf-pills" role="group" aria-label="Price and perk filters"></div>
+          </fieldset>
+        </aside>
+
+        <!-- Results -->
+        <div class="cf-results">
+          <div class="cf-results-bar">
+            <p class="cf-results-count" id="cf-results-count" aria-live="polite">Showing all 10 retailers</p>
+            <label class="cf-sort-label" for="cf-sort">Sort
+              <select id="cf-sort" class="cf-sort">
+                <option value="match">Best Match</option>
+                <option value="name">Name A–Z</option>
+                <option value="price">Price: Low → High</option>
+                <option value="reliability">Stock Reliability</option>
+              </select>
+            </label>
+          </div>
+          <div class="cf-grid" id="cf-grid"></div>
+          <p class="cf-empty" id="cf-empty" hidden>No retailers match every filter. Try removing a perk or broadening your league/fit picks.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Compare drawer trigger bar (fixed bottom on mobile) -->
+  <div class="cf-compare-bar" id="cf-compare-bar" hidden>
+    <span id="cf-compare-label">0 of 3 selected</span>
+    <button type="button" id="cf-compare-open" class="cf-btn-primary" disabled>Compare Retailers</button>
+  </div>
+
+  <!-- Comparison modal -->
+  <div class="cf-modal-backdrop" id="cf-compare-modal" role="dialog" aria-modal="true" aria-labelledby="cf-compare-title" hidden>
+    <div class="cf-modal">
+      <div class="cf-modal-head">
+        <h2 id="cf-compare-title">Side-by-Side Comparison</h2>
+        <button type="button" class="cf-modal-close" id="cf-compare-close" aria-label="Close comparison">×</button>
+      </div>
+      <div class="cf-table-wrap">
+        <table class="cf-compare-table" id="cf-compare-table">
+          <thead id="cf-compare-thead"></thead>
+          <tbody id="cf-compare-tbody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <span class="font-display" style="font-weight:700;color:#17324a;">CapFinder</span>
+        <span style="margin-left:0.65rem;">· A Baseball QuoteSpark shopping guide · Affiliate-free comparisons</span>
+      </div>
+      <div class="footer-links">
+        <a href="../">Overview</a>
+        <a href="../privacy/">Privacy Policy</a>
+        <a href="../support/">Support</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

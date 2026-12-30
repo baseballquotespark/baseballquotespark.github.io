@@ -12,6 +12,7 @@ Official overview and landing site for **Baseball QuoteSpark** — timeless word
 - **Batting Average Calculator (`/baseballavgcalc/`):** [https://baseballquotespark.github.io/baseballavgcalc/](https://baseballquotespark.github.io/baseballavgcalc/)
 - **On-Base Percentage Calculator (`/baseballonbasecalc/`):** [https://baseballquotespark.github.io/baseballonbasecalc/](https://baseballquotespark.github.io/baseballonbasecalc/)
 - **Fielding Percentage Calculator (`/baseballfieldingcalc/`):** [https://baseballquotespark.github.io/baseballfieldingcalc/](https://baseballquotespark.github.io/baseballfieldingcalc/)
+- **Slugging Percentage Calculator (`/baseballsluggingcalc/`):** [https://baseballquotespark.github.io/baseballsluggingcalc/](https://baseballquotespark.github.io/baseballsluggingcalc/)
 - **Landing Page (`/landing/`):** [https://baseballquotespark.github.io/landing/](https://baseballquotespark.github.io/landing/)
 - **Privacy Policy (`/privacy/`):** [https://baseballquotespark.github.io/privacy/](https://baseballquotespark.github.io/privacy/)
 - **Support & Contact (`/support/`):** [https://baseballquotespark.github.io/support/](https://baseballquotespark.github.io/support/)

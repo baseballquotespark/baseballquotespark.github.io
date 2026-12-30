@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- 1. Essential Technical Tags -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="https://baseballquotespark.github.io/baseballsluggingcalc/">
+
+  <!-- Analytics Script -->
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-TNH2J77Z"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+  </script>
+
+  <!-- 2. Core Search Engine Tags -->
+  <title>Slugging Percentage Calculator - SLG for Baseball Hitters | Baseball QuoteSpark</title>
+  <meta name="description" content="Free slugging percentage (SLG) calculator for baseball and softball. Enter singles, doubles, triples, home runs, and at-bats — get instant SLG plus total bases, ISO, and power rating.">
+  <meta name="keywords" content="slugging percentage calculator, slg calculator, how to calculate slugging percentage, total bases calculator, baseball slugging average, slugging percentage formula, isolated power calculator, iso baseball, ops calculator, on base plus slugging, baseball power stats, home run calculator, extra base hits, baseball hitting statistics, mlb slugging leaders, youth baseball stats, softball slugging, college baseball stats, high school baseball stats, baseball analytics, sabermetrics tools, free baseball calculator, slugging vs batting average, triple crown stats, baseball hit breakdown, scorebook hitting stats, diamondbacks slugging, jose ramirez slg, aaron judge slugging, baseball power hitter stats">
+  <meta name="author" content="Baseball QuoteSpark">
+  <meta name="theme-color" content="#17324a">
+
+  <!-- 3. Open Graph (Facebook, LinkedIn, Slack, iMessage) -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Baseball QuoteSpark">
+  <meta property="og:title" content="Slugging Percentage Calculator - SLG for Baseball Hitters">
+  <meta property="og:description" content="Free SLG calculator — singles, doubles, triples, home runs, and at-bats to instant slugging percentage with ISO and power rating.">
+  <meta property="og:url" content="https://baseballquotespark.github.io/baseballsluggingcalc/">
+  <meta property="og:image" content="https://baseballquotespark.github.io/images/field8.jpg">
+  <meta property="og:image:width" content="1600">
+  <meta property="og:image:height" content="900">
+  <meta property="og:image:alt" content="Baseball QuoteSpark Slugging Percentage (SLG) Calculator">
+  <meta property="og:locale" content="en_US">
+
+  <!-- 4. X (Twitter) Cards -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@BaseballQuoteSp">
+  <meta name="twitter:title" content="Slugging Percentage Calculator - SLG for Baseball Hitters">
+  <meta name="twitter:description" content="Free slugging percentage calculator — singles, doubles, triples, HR, and at-bats to instant SLG with ISO and power rating.">
+  <meta name="twitter:image" content="https://baseballquotespark.github.io/images/field8.jpg">
+  <meta name="twitter:image:alt" content="Baseball QuoteSpark Slugging Percentage (SLG) Calculator">
+
+  <link rel="icon" href="../favicon.ico" sizes="any">
+  <link rel="icon" href="../icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../apple-touch-icon.png">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="../assets/app-float.css">
+</head>
+<body data-root="../" data-app-float="always">
+  <header class="site-nav" id="top">
+    <div class="container nav-inner">
+      <a class="brand-link" href="../">
+        <span class="brand-diamond">
+          <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="1"/></svg>
+        </span>
+        <span class="brand-title">Baseball QuoteSpark</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="../">Overview</a>
+        <a href="../baseballstats/">Stats</a>
+        <a href="../baseballeracalc/">ERA Calc</a>
+        <a href="../baseballavgcalc/">AVG Calc</a>
+        <a href="../baseballonbasecalc/">OBP Calc</a>
+        <a href="../baseballfieldingcalc/">Fielding Calc</a>
+        <a href="./" class="active">SLG Calc</a>
+        <a href="../support/">Support</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Calculator Hero -->
+    <section class="slg-hero">
+      <div class="container">
+        <span class="eyebrow-pill">Baseball Statistics Tool</span>
+        <h1 class="slg-title">Slugging Percentage Calculator</h1>
+        <p class="slg-subtitle">SLG = total bases ÷ at-bats, where singles count 1, doubles 2, triples 3, and home runs 4. Enter a hitter’s line for instant power measurement.</p>
+      </div>
+    </section>
+
+    <!-- Calculator -->
+    <section class="slg-app container" id="slg-app">
+      <div class="slg-layout">
+        <!-- Input panel -->
+        <div class="slg-panel">
+          <div class="slg-panel-head"><h2>Hitting Line</h2></div>
+
+          <div class="slg-fields">
+            <label class="slg-field">
+              <span>Player Name <em>(optional)</em></span>
+              <input type="text" id="player-name" placeholder="e.g., Aaron Judge" maxlength="60" autocomplete="off" />
+            </label>
+            <label class="slg-field">
+              <span>Period</span>
+              <select id="period-select">
+                <option value="Game">Single Game</option>
+                <option value="Season" selected>Season</option>
+                <option value="Career">Career</option>
+              </select>
+            </label>
+          </div>
+
+          <div class="slg-fields grid2">
+            <label class="slg-field">
+              <span>Singles (1B)</span>
+              <input type="number" id="in-1b" min="0" step="1" inputmode="numeric" placeholder="e.g., 90" />
+            </label>
+            <label class="slg-field">
+              <span>Doubles (2B)</span>
+              <input type="number" id="in-2b" min="0" step="1" inputmode="numeric" placeholder="e.g., 30" />
+            </label>
+            <label class="slg-field">
+              <span>Triples (3B)</span>
+              <input type="number" id="in-3b" min="0" step="1" inputmode="numeric" placeholder="e.g., 3" />
+            </label>
+            <label class="slg-field">
+              <span>Home Runs (HR)</span>
+              <input type="number" id="in-hr" min="0" step="1" inputmode="numeric" placeholder="e.g., 25" />
+            </label>
+            <label class="slg-field">
+              <span>At-Bats (AB)</span>
+              <input type="number" id="in-ab" min="0" step="1" inputmode="numeric" placeholder="e.g., 500" />
+            </label>
+          </div>
+          <p class="slg-hint" id="input-hint">Walks and hit-by-pitch don’t count — the denominator is at-bats only. SLG can exceed 1.000; the max possible is 4.000.</p>
+
+          <div class="slg-actions">
+            <button type="button" class="slg-btn-primary" id="btn-calculate">Calculate SLG</button>
+            <button type="button" class="slg-btn-ghost" id="btn-reset">Reset</button>
+          </div>
+        </div>
+
+        <!-- Results panel -->
+        <div class="slg-panel slg-results">
+          <div class="slg-panel-head"><h2>Result</h2></div>
+          <div class="slg-result-hero">
+            <span class="slg-result-num" id="result-slg">.000</span>
+            <span class="slg-result-tag" id="result-tag">Enter hitting stats</span>
+          </div>
+          <dl class="slg-stats">
+            <div><dt>Total Bases</dt><dd id="stat-tb">—</dd></div>
+            <div><dt>Total Hits</dt><dd id="stat-hits">—</dd></div>
+            <div><dt>Batting Avg (H/AB)</dt><dd id="stat-avg">—</dd></div>
+            <div><dt>Formula</dt><dd id="stat-formula" class="slg-formula-dd">—</dd></div>
+          </dl>
+
+          <div id="iso-block" hidden>
+            <h3 class="slg-scale-title">Power Breakdown</h3>
+            <dl class="slg-stats slg-stats-2">
+              <div><dt>Isolated Power (SLG − AVG)</dt><dd id="stat-iso">—</dd></div>
+              <div><dt>XPB per Hit</dt><dd id="stat-xpb">—</dd></div>
+            </dl>
+            <p class="slg-hint">ISO isolates extra-base power — subtract AVG from SLG to see power beyond singles. XBH% shows the share of hits that went for extra bases.</p>
+          </div>
+
+          <h3 class="slg-scale-title">SLG Performance Scale</h3>
+          <ul class="slg-scale" id="slg-scale">
+            <li data-band="elite"><span>Elite Power</span><span>.550+</span></li>
+            <li data-band="excellent"><span>Excellent</span><span>.450 – .549</span></li>
+            <li data-band="above"><span>Above Average</span><span>.400 – .449</span></li>
+            <li data-band="avg"><span>Average</span><span>.350 – .399</span></li>
+            <li data-band="below"><span>Below Average</span><span>&lt; .350</span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- What is Slugging Percentage -->
+    <section class="slg-info container">
+      <div class="slg-info-card">
+        <span class="eyebrow-pill">Know the Stat</span>
+        <h2>What is Slugging Percentage?</h2>
+        <p>Slugging percentage (SLG) measures a hitter’s power — not just whether they got a hit, but how many bases it produced.</p>
+        <ul class="slg-points">
+          <li><strong>The formula.</strong> SLG = total bases ÷ at-bats. Total bases = singles × 1 + doubles × 2 + triples × 3 + home runs × 4.</li>
+          <li><strong>Hits are weighted.</strong> A home run counts four times a single — SLG rewards extra-base hits where batting average treats every hit equally.</li>
+          <li><strong>It can exceed 1.000.</strong> SLG is not a true percentage — the theoretical max is 4.000 (a HR every at-bat), and .500 is elite.</li>
+          <li><strong>At-bats only.</strong> Walks and hit-by-pitch are excluded from the denominator entirely.</li>
+          <li><strong>ISO strips out singles.</strong> Isolated Power (ISO = SLG − AVG) shows pure extra-base production — the best single measure of raw power.</li>
+          <li><strong>Half of OPS.</strong> Add OBP and you get OPS (on-base plus slugging), the quick measure of total offensive value.</li>
+          <li><strong>Triple Crown link.</strong> Leading the league in AVG, HR, and RBI earns the Triple Crown — SLG is the modern power companion to those classic categories.</li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <span class="font-display" style="font-weight:700;color:#17324a;">Baseball QuoteSpark</span>
+        <span style="margin-left:0.65rem;">· Built in Flutter · Made for the long game.</span>
+      </div>
+      <div class="footer-links">
+        <a href="../">Overview</a>
+        <a href="../baseballstats/">Stats</a>
+        <a href="../baseballeracalc/">ERA Calc</a>
+        <a href="../baseballavgcalc/">AVG Calc</a>
+        <a href="../baseballonbasecalc/">OBP Calc</a>
+        <a href="../baseballfieldingcalc/">Fielding Calc</a>
+        <a href="../privacy/">Privacy Policy</a>
+        <a href="../support/">Support</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+  <script src="../assets/app-float.js"></script>
+</body>
+</html>

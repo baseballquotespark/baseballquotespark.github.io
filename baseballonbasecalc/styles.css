@@ -148,3 +148,7 @@ body { margin: 0; font-family: var(--font-body); background: var(--off-white); c
 /* Power stats row (SLG / OPS / ISO) — 3 columns */
 .obp-stats-3 { grid-template-columns: repeat(3, 1fr); }
 @media (max-width: 560px) { .obp-stats-3 { grid-template-columns: 1fr; } }
+
+/* OBP "Excellent" and "Very Good" band highlights */
+.obp-scale li[data-band="excellent"].active { background: #2e8f5b; }
+.obp-scale li[data-band="good"].active { background: #3d8f57; }

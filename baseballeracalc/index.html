@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <!-- Analytics Script -->
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-TNH2J77Z"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+  </script>
+
+  <title>ERA Calculator — Earned Run Average for Baseball Pitchers | Baseball QuoteSpark</title>
+  <meta name="description" content="Free ERA (earned run average) calculator for baseball pitchers. Enter game-by-game earned runs and innings pitched — including baseball notation like 5.2 — and get your season ERA instantly.">
+  <meta name="keywords" content="ERA calculator, earned run average calculator, baseball ERA, pitcher stats, innings pitched calculator, baseball statistics, runs per nine innings">
+  <link rel="canonical" href="https://baseballquotespark.github.io/baseballeracalc/">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#17324a">
+
+  <link rel="icon" href="../favicon.ico" sizes="any">
+  <link rel="icon" href="../icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../apple-touch-icon.png">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="../assets/app-float.css">
+</head>
+<body data-root="../" data-app-float="always">
+  <header class="site-nav" id="top">
+    <div class="container nav-inner">
+      <a class="brand-link" href="../">
+        <span class="brand-diamond">
+          <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="1"/></svg>
+        </span>
+        <span class="brand-title">Baseball QuoteSpark</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="../">Overview</a>
+        <a href="../baseballstats/">Stats</a>
+        <a href="./" class="active">ERA Calc</a>
+        <a href="../support/">Support</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Calculator Hero -->
+    <section class="era-hero">
+      <div class="container">
+        <span class="eyebrow-pill">Baseball Statistics Tool</span>
+        <h1 class="era-title">ERA Calculator</h1>
+        <p class="era-subtitle">Earned Run Average — rate any pitcher’s earned runs per nine innings, game by game or season totals. Enter innings in baseball notation (5.2 = five and two-thirds).</p>
+      </div>
+    </section>
+
+    <!-- Calculator -->
+    <section class="era-app container" id="era-app">
+      <div class="era-layout">
+        <!-- Input panel -->
+        <div class="era-panel">
+          <div class="era-panel-head">
+            <h2>Pitcher &amp; Season</h2>
+          </div>
+          <div class="era-fields">
+            <label class="era-field">
+              <span>Pitcher Name</span>
+              <input type="text" id="pitcher-name" placeholder="e.g., Clayton Kershaw" maxlength="60" autocomplete="off" />
+            </label>
+            <label class="era-field">
+              <span>Season / Label</span>
+              <input type="text" id="season-label" placeholder="e.g., 2025 Season" maxlength="60" autocomplete="off" />
+            </label>
+          </div>
+
+          <div class="era-tabs" role="tablist" aria-label="Calculator mode">
+            <button type="button" class="era-tab active" id="tab-log" role="tab" aria-selected="true">Game Log</button>
+            <button type="button" class="era-tab" id="tab-totals" role="tab" aria-selected="false">Season Totals</button>
+          </div>
+
+          <!-- Game log mode -->
+          <div id="mode-log" role="tabpanel" aria-labelledby="tab-log">
+            <div class="era-game-entry" id="game-rows"></div>
+            <button type="button" class="era-add-btn" id="btn-add-game">+ Add Game</button>
+          </div>
+
+          <!-- Totals mode -->
+          <div id="mode-totals" role="tabpanel" aria-labelledby="tab-totals" hidden>
+            <div class="era-totals-grid">
+              <label class="era-field">
+                <span>Total Earned Runs</span>
+                <input type="number" id="total-er" min="0" step="1" value="0" inputmode="numeric" />
+              </label>
+              <label class="era-field">
+                <span>Total Innings Pitched</span>
+                <input type="text" id="total-ip" placeholder="e.g., 5.2" inputmode="decimal" />
+              </label>
+            </div>
+            <p class="era-hint" id="totals-hint">Enter innings in baseball notation: whole innings plus outs (0–2). Example: 5.2 = 5⅔ innings.</p>
+          </div>
+
+          <div class="era-actions">
+            <button type="button" class="era-btn-primary" id="btn-calculate">Calculate ERA</button>
+            <button type="button" class="era-btn-ghost" id="btn-reset">Reset All</button>
+          </div>
+        </div>
+
+        <!-- Results panel -->
+        <div class="era-panel era-results">
+          <div class="era-panel-head">
+            <h2>Season ERA</h2>
+          </div>
+          <div class="era-result-hero" id="result-hero">
+            <span class="era-result-num" id="result-era">—</span>
+            <span class="era-result-tag" id="result-tag">Enter game data to calculate</span>
+          </div>
+          <dl class="era-stats">
+            <div><dt>Earned Runs</dt><dd id="stat-er">—</dd></div>
+            <div><dt>Innings Pitched</dt><dd id="stat-ip">—</dd></div>
+            <div><dt>Outs Recorded</dt><dd id="stat-outs">—</dd></div>
+            <div><dt>Games</dt><dd id="stat-games">—</dd></div>
+          </dl>
+
+          <h3 class="era-scale-title">ERA Performance Scale</h3>
+          <ul class="era-scale" id="era-scale">
+            <li data-band="elite"><span>Elite</span><span>&lt; 1.80</span></li>
+            <li data-band="excellent"><span>Excellent</span><span>1.80 – 3.20</span></li>
+            <li data-band="good"><span>Good</span><span>3.20 – 4.50</span></li>
+            <li data-band="below"><span>Below Avg</span><span>4.50 – 6.00</span></li>
+            <li data-band="poor"><span>Poor</span><span>6.00+</span></li>
+          </ul>
+
+          <div id="game-log-table-wrap" hidden>
+            <h3 class="era-scale-title">Running ERA by Game</h3>
+            <div class="era-table-wrap">
+              <table class="era-table" id="game-log-table">
+                <thead>
+                  <tr><th>#</th><th>ER</th><th>IP</th><th>Running ERA</th><th></th></tr>
+                </thead>
+                <tbody id="game-log-body"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- What is ERA -->
+    <section class="era-info container">
+      <div class="era-info-card">
+        <span class="eyebrow-pill">Know the Stat</span>
+        <h2>What is ERA?</h2>
+        <p>Earned Run Average (ERA) is the most common pitching statistic in baseball. Here’s what it tells you — and what it doesn’t.</p>
+        <ul class="era-points">
+          <li><strong>Rate per nine innings.</strong> ERA expresses earned runs allowed at a standard nine-inning pace: ERA = earned runs × 9 ÷ innings pitched.</li>
+          <li><strong>Only earned runs count.</strong> Runs scored because of fielding errors or passed balls are unearned and excluded from the numerator.</li>
+          <li><strong>Baseball notation for innings.</strong> A “.1” after innings means one out, “.2” means two outs — so 5.2 is five and two-thirds innings, not five point two.</li>
+          <li><strong>Outs shortcut.</strong> Since nine innings = 27 outs, ERA can also be calculated as 27 × earned runs ÷ outs recorded.</li>
+          <li><strong>Lower is better.</strong> A sub-3.00 ERA is excellent, around 4.00 is roughly league average, and 6.00+ is a rough outing.</li>
+          <li><strong>Small samples mislead.</strong> A reliever throwing two outs with one earned run posts a 13.50 ERA — always check the innings column before judging.</li>
+          <li><strong>ERA ignores context.</strong> It doesn’t adjust for ballpark, defense, or luck — pair it with WHIP and FIP for the full picture.</li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <span class="font-display" style="font-weight:700;color:#17324a;">Baseball QuoteSpark</span>
+        <span style="margin-left:0.65rem;">· Built in Flutter · Made for the long game.</span>
+      </div>
+      <div class="footer-links">
+        <a href="../">Overview</a>
+        <a href="../baseballstats/">Stats</a>
+        <a href="../privacy/">Privacy Policy</a>
+        <a href="../support/">Support</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+  <script src="../assets/app-float.js"></script>
+</body>
+</html>

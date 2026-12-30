@@ -8,6 +8,7 @@ Official overview and landing site for **Baseball QuoteSpark** — timeless word
 - **Top 30 Baseball Stats & State Resources (`/baseballstats/`):** [https://baseballquotespark.github.io/baseballstats/](https://baseballquotespark.github.io/baseballstats/)
 - **DiamondValue Baseball Card Valuation & Grading Field Guide (`/baseballcardgrading/`):** [https://baseballquotespark.github.io/baseballcardgrading/](https://baseballquotespark.github.io/baseballcardgrading/)
 - **CapFinder Baseball Cap Shopping Compass (`/baseballcaplist/`):** [https://baseballquotespark.github.io/baseballcaplist/](https://baseballquotespark.github.io/baseballcaplist/)
+- **ERA Calculator (`/baseballeracalc/`):** [https://baseballquotespark.github.io/baseballeracalc/](https://baseballquotespark.github.io/baseballeracalc/)
 - **Landing Page (`/landing/`):** [https://baseballquotespark.github.io/landing/](https://baseballquotespark.github.io/landing/)
 - **Privacy Policy (`/privacy/`):** [https://baseballquotespark.github.io/privacy/](https://baseballquotespark.github.io/privacy/)
 - **Support & Contact (`/support/`):** [https://baseballquotespark.github.io/support/](https://baseballquotespark.github.io/support/)

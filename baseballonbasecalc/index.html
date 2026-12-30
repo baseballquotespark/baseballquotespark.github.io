@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- 1. Essential Technical Tags -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="https://baseballquotespark.github.io/baseballonbasecalc/">
+
+  <!-- Analytics Script -->
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-TNH2J77Z"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+  </script>
+
+  <!-- 2. Core Search Engine Tags -->
+  <title>On-Base Percentage Calculator - OBP Formula for Baseball | Baseball QuoteSpark</title>
+  <meta name="description" content="Free on-base percentage (OBP) calculator for baseball and softball. Enter hits, walks, HBP, at-bats, and sacrifice flies — plus optional total bases for SLG and OPS.">
+  <meta name="keywords" content="on base percentage calculator, obp calculator, how to calculate obp, on base percentage formula, baseball obp, mlb on base percentage, obp vs batting average, slugging percentage calculator, ops calculator, on base plus slugging, baseball statistics calculator, plate discipline stats, walk rate calculator, baseball analytics tools, free baseball calculator, leadoff hitter stats, sabermetrics calculator, baseball on base stats, season obp calculator, career obp, youth baseball stats, softball statistics, college baseball stats, baseball stat sheet, runs created, woba calculator, baseball advanced stats, how to get on base, baseball scorebook stats">
+  <meta name="author" content="Baseball QuoteSpark">
+  <meta name="theme-color" content="#17324a">
+
+  <!-- 3. Open Graph (Facebook, LinkedIn, Slack, iMessage) -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Baseball QuoteSpark">
+  <meta property="og:title" content="On-Base Percentage Calculator - OBP Formula for Baseball">
+  <meta property="og:description" content="Free OBP calculator for baseball and softball — hits, walks, HBP, at-bats, and sacrifice flies, with optional SLG and OPS. Instant results and performance scale.">
+  <meta property="og:url" content="https://baseballquotespark.github.io/baseballonbasecalc/">
+  <meta property="og:image" content="https://baseballquotespark.github.io/images/field8.jpg">
+  <meta property="og:image:width" content="1600">
+  <meta property="og:image:height" content="900">
+  <meta property="og:image:alt" content="Baseball QuoteSpark On-Base Percentage (OBP) Calculator">
+  <meta property="og:locale" content="en_US">
+
+  <!-- 4. X (Twitter) Cards -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@BaseballQuoteSp">
+  <meta name="twitter:title" content="On-Base Percentage Calculator - OBP Formula for Baseball">
+  <meta name="twitter:description" content="Free OBP calculator — hits, walks, HBP, at-bats, sacrifice flies, optional SLG &amp; OPS. Instant results for baseball and softball.">
+  <meta name="twitter:image" content="https://baseballquotespark.github.io/images/field8.jpg">
+  <meta name="twitter:image:alt" content="Baseball QuoteSpark On-Base Percentage (OBP) Calculator">
+
+  <link rel="icon" href="../favicon.ico" sizes="any">
+  <link rel="icon" href="../icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../apple-touch-icon.png">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="../assets/app-float.css">
+</head>
+<body data-root="../" data-app-float="always">
+  <header class="site-nav" id="top">
+    <div class="container nav-inner">
+      <a class="brand-link" href="../">
+        <span class="brand-diamond">
+          <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="1"/></svg>
+        </span>
+        <span class="brand-title">Baseball QuoteSpark</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="../">Overview</a>
+        <a href="../baseballstats/">Stats</a>
+        <a href="../baseballeracalc/">ERA Calc</a>
+        <a href="../baseballavgcalc/">AVG Calc</a>
+        <a href="./" class="active">OBP Calc</a>
+        <a href="../support/">Support</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Calculator Hero -->
+    <section class="obp-hero">
+      <div class="container">
+        <span class="eyebrow-pill">Baseball Statistics Tool</span>
+        <h1 class="obp-title">On-Base Percentage Calculator</h1>
+        <p class="obp-subtitle">OBP = (hits + walks + hit-by-pitch) ÷ (at-bats + walks + hit-by-pitch + sacrifice flies). Add total bases for SLG and OPS. Built for baseball and softball stat lines.</p>
+      </div>
+    </section>
+
+    <!-- Calculator -->
+    <section class="obp-app container" id="obp-app">
+      <div class="obp-layout">
+        <!-- Input panel -->
+        <div class="obp-panel">
+          <div class="obp-panel-head"><h2>Line Score Inputs</h2></div>
+
+          <div class="obp-fields">
+            <label class="obp-field">
+              <span>Hits (H)</span>
+              <input type="number" id="in-hits" min="0" step="1" inputmode="numeric" placeholder="e.g., 115" />
+            </label>
+            <label class="obp-field">
+              <span>Walks / BB (BB)</span>
+              <input type="number" id="in-bb" min="0" step="1" inputmode="numeric" placeholder="e.g., 80" />
+            </label>
+            <label class="obp-field">
+              <span>Hit By Pitch (HBP)</span>
+              <input type="number" id="in-hbp" min="0" step="1" inputmode="numeric" placeholder="e.g., 5" />
+            </label>
+            <label class="obp-field">
+              <span>At-Bats (AB)</span>
+              <input type="number" id="in-ab" min="0" step="1" inputmode="numeric" placeholder="e.g., 550" />
+            </label>
+            <label class="obp-field">
+              <span>Sacrifice Flies (SF)</span>
+              <input type="number" id="in-sf" min="0" step="1" inputmode="numeric" placeholder="e.g., 4" />
+            </label>
+            <label class="obp-field">
+              <span>Total Bases (TB) <em>optional — for SLG &amp; OPS</em></span>
+              <input type="number" id="in-tb" min="0" step="1" inputmode="numeric" placeholder="e.g., 190" />
+            </label>
+          </div>
+          <p class="obp-hint" id="input-hint">Reaching on an error or fielder’s choice does not count toward OBP. Sacrifice bunts are excluded entirely.</p>
+
+          <div class="obp-actions">
+            <button type="button" class="obp-btn-primary" id="btn-calculate">Calculate OBP</button>
+            <button type="button" class="obp-btn-ghost" id="btn-reset">Reset</button>
+          </div>
+        </div>
+
+        <!-- Results panel -->
+        <div class="obp-panel obp-results">
+          <div class="obp-panel-head"><h2>Result</h2></div>
+          <div class="obp-result-hero">
+            <span class="obp-result-num" id="result-obp">.000</span>
+            <span class="obp-result-tag" id="result-tag">Enter hitting stats</span>
+          </div>
+          <dl class="obp-stats">
+            <div><dt>Times on Base</dt><dd id="stat-tob">—</dd></div>
+            <div><dt>Denominator (AB+BB+HBP+SF)</dt><dd id="stat-den">—</dd></div>
+            <div><dt>Batting Avg (H/AB)</dt><dd id="stat-avg">—</dd></div>
+            <div><dt>Formula</dt><dd id="stat-formula" class="obp-formula-dd">—</dd></div>
+          </div>
+
+          <div id="ops-block" hidden>
+            <h3 class="obp-scale-title">Power Stats (from Total Bases)</h3>
+            <dl class="obp-stats obp-stats-3">
+              <div><dt>Slugging % (TB/AB)</dt><dd id="stat-slg">—</dd></div>
+              <div><dt>OPS (OBP+SLG)</dt><dd id="stat-ops">—</dd></div>
+              <div><dt>Isolated Power (SLG−AVG)</dt><dd id="stat-iso">—</dd></div>
+            </dl>
+          </div>
+
+          <h3 class="obp-scale-title">OBP Performance Scale</h3>
+          <ul class="obp-scale" id="obp-scale">
+            <li data-band="elite"><span>Elite</span><span>.400+</span></li>
+            <li data-band="excellent"><span>Excellent</span><span>.370 – .399</span></li>
+            <li data-band="good"><span>Very Good</span><span>.340 – .369</span></li>
+            <li data-band="avg"><span>Average</span><span>.310 – .339</span></li>
+            <li data-band="below"><span>Below Average</span><span>&lt; .310</span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- What is OBP -->
+    <section class="obp-info container">
+      <div class="obp-info-card">
+        <span class="eyebrow-pill">Know the Stat</span>
+        <h2>What is On-Base Percentage?</h2>
+        <p>On-base percentage (OBP) measures how often a batter reaches base safely — the stat that separates good hitters from great ones.</p>
+        <ul class="obp-points">
+          <li><strong>The formula.</strong> OBP = (hits + walks + hit-by-pitch) ÷ (at-bats + walks + hit-by-pitch + sacrifice flies).</li>
+          <li><strong>More than batting average.</strong> OBP credits walks and hit-by-pitch, so a patient hitter with a modest AVG can post an elite OBP.</li>
+          <li><strong>What counts.</strong> Hits, bases on balls, and hit-by-pitch all count as times on base.</li>
+          <li><strong>What does NOT count.</strong> Reaching on an error, fielder’s choice, dropped third strike, or catcher’s interference is excluded — those aren’t earned.</li>
+          <li><strong>Sacrifice flies count in the denominator.</strong> SF are added to the bottom of the formula but not the top, slightly lowering OBP.</li>
+          <li><strong>Benchmark.</strong> A .340+ OBP is excellent, .400+ is elite — roughly the top 5% of hitters in any given season.</li>
+          <li><strong>Why it matters.</strong> OBP is the best single predictor of run production. Add SLG and you get OPS, the quick-and-dirty measure of overall offensive value.</li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <span class="font-display" style="font-weight:700;color:#17324a;">Baseball QuoteSpark</span>
+        <span style="margin-left:0.65rem;">· Built in Flutter · Made for the long game.</span>
+      </div>
+      <div class="footer-links">
+        <a href="../">Overview</a>
+        <a href="../baseballstats/">Stats</a>
+        <a href="../baseballeracalc/">ERA Calc</a>
+        <a href="../baseballavgcalc/">AVG Calc</a>
+        <a href="../privacy/">Privacy Policy</a>
+        <a href="../support/">Support</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+  <script src="../assets/app-float.js"></script>
+</body>
+</html>
